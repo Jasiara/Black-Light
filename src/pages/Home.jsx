@@ -7,6 +7,7 @@ import { businessAPI } from '../services/api';
 import RecommendedForYou from '../components/RecommendedForYou';
 import SkeletonCard from '../components/SkeletonCard';
 import './Home.css';
+import { BUSINESS_CATEGORIES } from '../constants/categories';
 
 const Home = () => {
   const [featuredBusinesses, setFeaturedBusinesses] = useState([]);
@@ -18,12 +19,7 @@ const Home = () => {
   const { user } = useAuth();
   const { showToast } = useToast();
 
-  const categories = [
-    'All', 'Food & Restaurants', 'Technology', 'Fashion & Clothing',
-    'Health & Wellness', 'Beauty & Hair', 'Real Estate', 'Entertainment',
-    'Automotive', 'Professional Services', 'Retail', 'Arts & Culture',
-    'Education', 'Home & Garden', 'Sports & Fitness', 'Travel & Tourism', 'Music'
-  ];
+  const categories = ['All', ...BUSINESS_CATEGORIES];
 
   useEffect(() => {
     loadFeaturedBusinesses();

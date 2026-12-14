@@ -5,6 +5,7 @@ import { businessAPI } from '../services/api';
 import MapComponent from '../components/Map';
 import SkeletonCard from '../components/SkeletonCard';
 import './Search.css';
+import { BUSINESS_CATEGORIES } from '../constants/categories';
 
 const Search = () => {
   const [businesses, setBusinesses] = useState([]);
@@ -34,12 +35,7 @@ const Search = () => {
   );
   const [showSuggestions, setShowSuggestions] = useState(false);
 
-  const categories = [
-    'All', 'Food & Restaurants', 'Technology', 'Fashion & Clothing',
-    'Health & Wellness', 'Beauty & Hair', 'Real Estate', 'Entertainment',
-    'Automotive', 'Professional Services', 'Retail', 'Arts & Culture',
-    'Education', 'Home & Garden', 'Sports & Fitness', 'Travel & Tourism', 'Music'
-  ];
+  const categories = ['All', ...BUSINESS_CATEGORIES];
 
   const communityTagOptions = ['Women-Owned', 'Family-Owned', 'Vegan-Friendly', 'Kid-Friendly', 'LGBTQ-Owned', 'New Business'];
   const serviceOptions = ['Delivery', 'Online Booking', 'Braiding', 'Takeout', 'Walk-ins', 'Appointments', 'Catering'];

@@ -1,13 +1,14 @@
 import pool from '../config/db.js';
+import { isValidCategory } from '../constants/categories.js';
 
 export const seedGreensboroBusinesses = async () => {
   try {
 
     const businesses = [
-      // Food & Dining
+      // Food & Restaurants
       {
         name: 'The New Summit Cafe',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'Breakfast and lunch spot featuring egg and meat combos, pancakes, waffles, burgers, and daily specials.',
         address: '1050 Summit Ave',
         city: 'Greensboro',
@@ -24,7 +25,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Gillespie Grill',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'Family-focused restaurant known for its turkey BBQ plates and other signature dishes.',
         address: '601 Milner Dr',
         city: 'Greensboro',
@@ -41,7 +42,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: "'Cille & 'Scoe",
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'A restaurant redefining southern cuisine in downtown Greensboro.',
         address: '312 S Elm St',
         city: 'Greensboro',
@@ -58,7 +59,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Hickory Tree BBQ',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'Specializes in turkey smoked over hickory wood with a health-conscious approach.',
         address: '2804 Randleman Rd',
         city: 'Greensboro',
@@ -75,7 +76,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Boss Hog Bar-B-Que',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'A cash-only BBQ joint with lunch and dinner specials.',
         address: '2314 E Bessemer Ave',
         city: 'Greensboro',
@@ -92,7 +93,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Luxe Soulfood and Cocktails',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'A premier soul food restaurant in the heart of Greensboro.',
         address: '403 N Elm St',
         city: 'Greensboro',
@@ -109,7 +110,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Calypso Mama Caribbean Cafe',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'Caribbean cuisine featuring traditional island flavors and fresh ingredients.',
         address: '1600 Phillips Ave',
         city: 'Greensboro',
@@ -126,7 +127,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'King-Queen Haitian Cuisine',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'Authentic Haitian food bringing Caribbean flavors to Greensboro.',
         address: '1800 Spring Garden St',
         city: 'Greensboro',
@@ -143,7 +144,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'House Divided Bottles and Taps',
-        category: 'Food & Dining',
+        category: 'Food & Restaurants',
         description: 'Serves beers on tap along with bottled beer, ciders, and wine, and hosts community events.',
         address: '616 Dolley Madison Rd',
         city: 'Greensboro',
@@ -161,7 +162,7 @@ export const seedGreensboroBusinesses = async () => {
       // Bakeries & Sweets
       {
         name: 'Savor the Moment Bakery',
-        category: 'Bakeries & Sweets',
+        category: 'Food & Restaurants',
         description: 'A three-generation family-owned bakery and dessert cafe known for crunch cheesecakes, cookies, ice cream, and more.',
         address: '124 N Davie St',
         city: 'Greensboro',
@@ -178,7 +179,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: "AJ's Cheesecakes",
-        category: 'Bakeries & Sweets',
+        category: 'Food & Restaurants',
         description: 'A family-owned cheesecake manufacturer producing high-quality artisan cheesecakes.',
         address: '414 E Market St',
         city: 'Greensboro',
@@ -195,7 +196,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Something BARowed Candy Bar Stations',
-        category: 'Bakeries & Sweets',
+        category: 'Food & Restaurants',
         description: 'Creates customized candy bar stations for events, plus candy favor bags and gift baskets.',
         address: '412 E Market St',
         city: 'Greensboro',
@@ -213,7 +214,7 @@ export const seedGreensboroBusinesses = async () => {
       // Beauty, Hair & Wellness
       {
         name: 'Shear Passion Hair Studio',
-        category: 'Beauty, Hair & Wellness',
+        category: 'Beauty & Hair',
         description: 'A multicultural salon catering to all ethnicities and genders with expert stylists.',
         address: '710 W Market St',
         city: 'Greensboro',
@@ -230,7 +231,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: "The Queen's Royal Beauty Bar",
-        category: 'Beauty, Hair & Wellness',
+        category: 'Beauty & Hair',
         description: 'Full-service hair salon offering cuts, styles, and treatments.',
         address: '315 E Market St',
         city: 'Greensboro',
@@ -247,7 +248,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Salon Crie: A Textured Hair Salon',
-        category: 'Beauty, Hair & Wellness',
+        category: 'Beauty & Hair',
         description: "Greensboro's premier textured hair studio specializing in natural and textured hair care.",
         address: '217 Summit Ave',
         city: 'Greensboro',
@@ -264,7 +265,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'La Facial Hair & Nail Salon',
-        category: 'Beauty, Hair & Wellness',
+        category: 'Beauty & Hair',
         description: 'Professional facial and nail services in a relaxing environment.',
         address: '424 E Market St',
         city: 'Greensboro',
@@ -281,7 +282,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Dudley Cosmetology University',
-        category: 'Beauty, Hair & Wellness',
+        category: 'Education',
         description: 'A beauty school that has helped cosmetology and natural hair care professionals since 1972.',
         address: '519 S Elm St',
         city: 'Greensboro',
@@ -298,7 +299,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Nur Aesthetics',
-        category: 'Beauty, Hair & Wellness',
+        category: 'Health & Wellness',
         description: 'An aesthetics and medical wellness practice offering skincare and rejuvenation treatments.',
         address: '405 Battleground Ave, Ste 105',
         city: 'Greensboro',
@@ -315,7 +316,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Allure Teeth Whitening',
-        category: 'Beauty, Hair & Wellness',
+        category: 'Health & Wellness',
         description: 'Teeth whitening business with over 10 years of experience using professional-grade treatments.',
         address: '121 S Elm St, Ste D',
         city: 'Greensboro',
@@ -330,10 +331,10 @@ export const seedGreensboroBusinesses = async () => {
         image_url: 'https://images.unsplash.com/photo-1605558912579-3f18a4955b4e?w=400&h=300&fit=crop',
         community_tags: JSON.stringify(['Dental', 'Whitening', 'Beauty'])
       },
-      // Retail & Shopping
+      // Retail, Fashion & Arts
       {
         name: 'The Black Belt Soap Company',
-        category: 'Retail & Shopping',
+        category: 'Retail',
         description: 'Handcrafted soap and skincare products made in small batches for freshness and efficacy.',
         address: '416 E Market St',
         city: 'Greensboro',
@@ -350,7 +351,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Hypeclinic',
-        category: 'Retail & Shopping',
+        category: 'Fashion & Clothing',
         description: 'Streetwear, vintage clothing, and accessories shop for fashion enthusiasts.',
         address: '300 S Elm St',
         city: 'Greensboro',
@@ -367,7 +368,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Standout Vintage',
-        category: 'Retail & Shopping',
+        category: 'Fashion & Clothing',
         description: 'Curated vintage clothing shop with unique finds and timeless pieces.',
         address: '536 S Elm St',
         city: 'Greensboro',
@@ -384,7 +385,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Stitch, LLC',
-        category: 'Retail & Shopping',
+        category: 'Fashion & Clothing',
         description: 'Made-to-measure clothing and fine accessories for men offering custom tailoring services.',
         address: '420 S Elm St',
         city: 'Greensboro',
@@ -401,7 +402,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'African American Art & More',
-        category: 'Retail & Shopping',
+        category: 'Arts & Culture',
         description: 'A family-owned gallery specializing in Black art and artists, operating since 1989.',
         address: '410 S Elm St',
         city: 'Greensboro',
@@ -419,7 +420,7 @@ export const seedGreensboroBusinesses = async () => {
       // Services & Professional
       {
         name: 'Sharpe Pursuits Incorporated (SP3)',
-        category: 'Services & Professional',
+        category: 'Professional Services',
         description: 'An event-planning company founded in 1999 with a full-time staff of wedding planners, event designers, DJs, and producers.',
         address: '500 S Elm St',
         city: 'Greensboro',
@@ -436,7 +437,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Monte Edwards Group (MEG), LLC',
-        category: 'Services & Professional',
+        category: 'Professional Services',
         description: 'A project and program management firm offering consulting, facilities management, and disaster recovery services.',
         address: '502 S Elm St',
         city: 'Greensboro',
@@ -453,7 +454,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Keith Law & Associates',
-        category: 'Services & Professional',
+        category: 'Professional Services',
         description: 'Legal practice covering criminal law, family law, personal injury, and civil litigation.',
         address: '100 S Elm St',
         city: 'Greensboro',
@@ -470,7 +471,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'Skymount Studios',
-        category: 'Services & Professional',
+        category: 'Music',
         description: 'A full-service recording studio with over 14 years of experience, having worked with Grammy-winning and platinum-selling artists.',
         address: '205 S Lyndon St',
         city: 'Greensboro',
@@ -488,7 +489,7 @@ export const seedGreensboroBusinesses = async () => {
       // Culture & Community
       {
         name: 'Magnolia House',
-        category: 'Culture & Community',
+        category: 'Arts & Culture',
         description: 'A historic events venue, restaurant, and bed & breakfast, and one of the few remaining Green Book sites in North Carolina.',
         address: '442 Gorrell St',
         city: 'Greensboro',
@@ -505,7 +506,7 @@ export const seedGreensboroBusinesses = async () => {
       },
       {
         name: 'International Civil Rights Center & Museum',
-        category: 'Culture & Community',
+        category: 'Arts & Culture',
         description: 'Located at the former Woolworth\'s building, the site of the famous 1960 sit-in protest.',
         address: '134 S Elm St',
         city: 'Greensboro',
@@ -523,6 +524,11 @@ export const seedGreensboroBusinesses = async () => {
     ];
 
     // Insert businesses
+    const badCategory = businesses.find(b => !isValidCategory(b.category));
+    if (badCategory) {
+      throw new Error(`Seed business "${badCategory.name}" has unknown category "${badCategory.category}"`);
+    }
+
     for (const business of businesses) {
       await pool.query(
         `INSERT INTO businesses (
