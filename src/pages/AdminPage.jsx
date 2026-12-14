@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { adminAPI } from '../services/api';
 import { useNavigate } from 'react-router-dom';
+import { BUSINESS_CATEGORIES } from '../constants/categories';
 import './AdminPage.css';
 
 const AdminPage = () => {
@@ -186,12 +187,15 @@ const AdminPage = () => {
                           value={editForm.name}
                           onChange={(e) => setEditForm({...editForm, name: e.target.value})}
                         />
-                        <input
-                          type="text"
-                          placeholder="Category"
+                        <select
                           value={editForm.category}
                           onChange={(e) => setEditForm({...editForm, category: e.target.value})}
-                        />
+                        >
+                          {!BUSINESS_CATEGORIES.includes(editForm.category) && (
+                            <option value={editForm.category}>{editForm.category || 'Choose a category'}</option>
+                          )}
+                          {BUSINESS_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                        </select>
                         <textarea
                           placeholder="Description"
                           value={editForm.description}

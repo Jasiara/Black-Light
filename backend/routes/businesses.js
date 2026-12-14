@@ -1,6 +1,7 @@
 import express from 'express';
 import pool from '../config/db.js';
 import { authenticateToken } from '../middleware/auth.js';
+import { BUSINESS_CATEGORIES, isValidCategory } from '../constants/categories.js';
 
 const router = express.Router();
 
@@ -102,6 +103,10 @@ router.post('/', authenticateToken, async (req, res) => {
     // Validate required fields
     if (!name || !category || !address || !city || !state || !zip_code) {
       return res.status(400).json({ error: 'Required fields are missing' });
+    }
+
+    if (category !== undefined && !isValidCategory(category)) {
+      return res.status(400).json({ error: `Invalid category. Choose one of: ${BUSINESS_CATEGORIES.join(', ')}` });
     }
 
     // Verify user is a business owner
@@ -395,6 +400,11 @@ router.put('/:id', authenticateToken, async (req, res) => {
       image_url,
       community_tags
     } = req.body;
+
+    if (category !== undefined && !isValidCategory(category)) {
+      return res.status(400).json({ error: `Invalid category. Choose one of: ${BUSINESS_CATEGORIES.join(', ')}` });
+    }
+
 
     // Check if business exists
     const checkResult = await pool.query('SELECT * FROM businesses WHERE id = $1', [id]);
