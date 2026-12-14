@@ -72,10 +72,9 @@ export const createTables = async () => {
 
 export const seedDatabase = async () => {
   try {
-    // Clear existing data to reseed
-    await pool.query('TRUNCATE TABLE favorites CASCADE');
-    await pool.query('TRUNCATE TABLE reviews CASCADE');
-    await pool.query('TRUNCATE TABLE businesses CASCADE');
+    // Seeding is idempotent: existing businesses, reviews and favorites are kept.
+    // A sample business is only inserted if one with the same name and address
+    // doesn't already exist, so restarts never wipe or duplicate data.
 
     // Seed sample businesses
     const sampleBusinesses = [
@@ -368,6 +367,12 @@ export const seedDatabase = async () => {
     ];
 
     for (const business of sampleBusinesses) {
+      const existing = await pool.query(
+        'SELECT 1 FROM businesses WHERE name = $1 AND address = $2 LIMIT 1',
+        [business.name, business.address]
+      );
+      if (existing.rowCount > 0) continue;
+
       await pool.query(
         `INSERT INTO businesses (name, category, description, address, city, state, zip_code, phone, email, website, hours, latitude, longitude, image_url, community_tags)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
