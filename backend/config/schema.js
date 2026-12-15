@@ -164,23 +164,6 @@ export const seedDatabase = async () => {
     community_tags: JSON.stringify(['New Business', 'Kid-Friendly'])
   },
   {
-    name: "Songbirds Bridal & Consignment",
-    category: "Retail",
-    description: "Bridal boutique offering new and consigned gowns and formalwear",
-    address: "5705 Inman Rd",
-    city: "Greensboro",
-    state: "NC",
-    zip_code: "27410",
-    phone: "(336) 763-0999",
-    email: "info@songbirdsbridal.com",
-    website: "https://www.songbirdsbridal.com",
-    hours: JSON.stringify({ "Tue-Sat": "11am-6pm", "Sun-Mon": "Closed" }),
-    latitude: 36.1189,
-    longitude: -79.8790,
-    image_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGQHRnQ8Iw4WoKvEVpASUKZezcLtVftToNNw&s",
-    community_tags: JSON.stringify(['Women-Owned'])
-  },
-  {
     name: "Bump Baby Bliss",
     category: "Health & Wellness",
     description: "Maternal wellness services including doula support and childbirth education",
@@ -365,6 +348,18 @@ export const seedDatabase = async () => {
         community_tags: JSON.stringify(['Kid-Friendly', 'Family-Owned'])
       }
     ];
+
+    // Remove seed listings that have been dropped from the list above.
+    // Only rows with no owner are removed, so a claimed listing is never touched.
+    const retiredSeedBusinesses = [
+      { name: 'Songbirds Bridal & Consignment', address: '5705 Inman Rd' }
+    ];
+    for (const retired of retiredSeedBusinesses) {
+      await pool.query(
+        'DELETE FROM businesses WHERE name = $1 AND address = $2 AND business_owner_id IS NULL',
+        [retired.name, retired.address]
+      );
+    }
 
     for (const business of sampleBusinesses) {
       const existing = await pool.query(
