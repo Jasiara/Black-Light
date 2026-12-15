@@ -163,24 +163,6 @@ export const SEED_BUSINESSES = [
     image_url: "https://cdn.prod.website-files.com/68f79419afd4ee91b277a5f0/68fb9fb230c41aba0c1aeffd_Homepage%20at%20MaddFitness%20Studio.webp",
     community_tags: JSON.stringify(["Women-Owned"])
   },
-  // UNVERIFIED: UNCERTAIN: address from MapQuest only; could not confirm it is still open or that it is Black-owned. Consider removing.
-  {
-    name: "Songbirds Bridal, Formal & Consignments",
-    category: "Fashion & Clothing",
-    description: "Bridal boutique offering new and consigned gowns and formalwear",
-    address: "2610 Lawndale Dr",
-    city: "Greensboro",
-    state: "NC",
-    zip_code: "27408",
-    phone: null,
-    email: null,
-    website: null,
-    hours: null,
-    latitude: 36.102695,
-    longitude: -79.819012,
-    image_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGQHRnQ8Iw4WoKvEVpASUKZezcLtVftToNNw&s",
-    community_tags: JSON.stringify(["Women-Owned"])
-  },
   {
     name: "Bump.Baby.Bliss. Doula, Counseling & Ultrasound Studio",
     category: "Health & Wellness",

@@ -34,6 +34,7 @@ const REMOVED = [
   ['Sharpe Pursuits Incorporated (SP3)', '500 S Elm St'],
   ['Monte Edwards Group (MEG), LLC', '502 S Elm St'],
   ['Keith Law & Associates', '100 S Elm St'],
+  ['Songbirds Bridal & Consignment', '5705 Inman Rd'],
 ];
 
 // [old name, old address, current seed name, old placeholder latitude]
@@ -44,7 +45,6 @@ const CORRECTED = [
   ["Kim's Kafe", '2101 Phillips Ave', "Kim's Kafe", 36.0992],
   ['Cure Waterless Nail Spa', '304 State St', 'Cure Waterless Nail Spa', 36.0865],
   ['Madd Fitness Studio', '3826 N Elm St', 'MaddFitness Studio', 36.1301],
-  ['Songbirds Bridal & Consignment', '5705 Inman Rd', 'Songbirds Bridal, Formal & Consignments', 36.1189],
   ['Bump Baby Bliss', '1008 Summit Ave', 'Bump.Baby.Bliss. Doula, Counseling & Ultrasound Studio', 36.0859],
   ['The New Summit Cafe', '1050 Summit Ave', 'The New Summit Cafe', 36.0892],
   ['Gillespie Grill', '601 Milner Dr', 'Gillespie Grill', 36.0745],
