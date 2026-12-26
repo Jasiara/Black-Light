@@ -115,9 +115,10 @@
   animation: lo-drift 6s ease-in-out infinite alternate;
 }
 
-/* ── Name: the light reaches the lowest word first ── */
+/* ── Name: stays in front of the light that fills the room, then fades ── */
 .lo-name {
   position: absolute;
+  z-index: 1;
   inset: auto 0 64%;
   display: flex;
   flex-direction: column;
@@ -129,10 +130,16 @@
 
 .lo-name > * {
   opacity: 0;
+  transition: opacity 0.5s ease-out 0.08s;
 }
 
-.lo-root:is([data-stage="beam"], [data-stage="flood"], [data-stage="home"]) .lo-name > * {
+.lo-root:is([data-stage="beam"], [data-stage="flood"]) .lo-name > * {
   opacity: 1;
+}
+
+/* Gone just before the page's own headline shows through */
+[data-stage="home"] .lo-name > * {
+  transition: opacity 0.25s ease-out;
 }
 
 .lo-stars {
@@ -140,7 +147,6 @@
   height: 54px;
   color: #f5b52e;
   filter: drop-shadow(0 0 10px rgba(255, 176, 46, 0.35));
-  transition: opacity 0.7s ease-out 0.5s;
 }
 
 .lo-black,
@@ -152,13 +158,11 @@
 .lo-black {
   position: relative;
   z-index: 1; /* in front of the shade behind "Light" */
-  transition: opacity 0.6s ease-out 0.28s;
 }
 
 .lo-light {
   position: relative;
   isolation: isolate;
-  transition: opacity 0.5s ease-out 0.08s;
 }
 
 /* The beam is brightest behind "gh"; this shade evens it out across the word */
@@ -168,6 +172,11 @@
   z-index: -1;
   inset: -0.45em -0.1em -0.5em;
   background: radial-gradient(closest-side, rgba(62, 18, 140, 0.6) 0%, rgba(62, 18, 140, 0.48) 35%, rgba(62, 18, 140, 0.16) 72%, rgba(62, 18, 140, 0) 100%);
+  transition: opacity 0.4s;
+}
+
+:is([data-stage="flood"], [data-stage="home"]) .lo-light::before {
+  opacity: 0;
 }
 
 /* ── Flashlight ── */
@@ -244,7 +253,7 @@
   );
   opacity: 0;
   transform: scale(0.9);
-  transition: transform 0.95s ease-in-out, opacity 0.8s cubic-bezier(0.45, 0, 0.55, 1);
+  transition: transform 0.75s ease-in-out, opacity 0.65s cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 [data-stage="flood"] .lo-flood,

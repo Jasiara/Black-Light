@@ -5,8 +5,8 @@ import './LandingOverlay.css';
 // When each stage starts, in ms after the tap
 const TIMELINE = [
   ['beam', 650],
-  ['flood', 2350],
-  ['home', 3250],
+  ['flood', 1800],
+  ['home', 2500],
 ];
 const FADE_TO_HOME = 600;
 const STILL_TIME = 1400; // how long the lit screen stays up for people who turned motion off
