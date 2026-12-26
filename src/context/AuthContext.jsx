@@ -30,6 +30,10 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     try {
       const response = await authAPI.login({ email, password });
+      // The admin's password only opens the second step, where a code is needed.
+      if (response.data.twoFactor) {
+        return { success: false, twoFactor: response.data };
+      }
       const { token, user } = response.data;
       localStorage.setItem('token', token);
       setToken(token);
@@ -59,13 +63,16 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Business sign-up happens outside register(); this loads that new user.
-  const signInWithToken = (newToken) => {
+  // For sign-ins that finish outside login() and register(). Without newUser,
+  // the user is loaded from the server.
+  const signInWithToken = (newToken, newUser) => {
     localStorage.setItem('token', newToken);
     setToken(newToken);
+    if (newUser) setUser(newUser);
   };
 
   const logout = () => {
+    if (user?.isAdmin && token) authAPI.logout(token).catch(() => {});
     localStorage.removeItem('token');
     setToken(null);
     setUser(null);

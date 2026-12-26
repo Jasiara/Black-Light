@@ -5,6 +5,7 @@ import { authAPI } from '../services/api';
 import { takeReturnTo } from '../utils/pendingAction';
 import RecoveryPinModal from '../components/RecoveryPinModal';
 import SelectInterests from '../components/SelectInterests';
+import TwoFactorStep from '../components/TwoFactorStep';
 import BusinessDetailsForm from '../components/BusinessDetailsForm';
 import './Login.css';
 
@@ -26,6 +27,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [showPinModal, setShowPinModal] = useState(false);
   const [recoveryPin, setRecoveryPin] = useState('');
+  const [twoFactor, setTwoFactor] = useState(null);
   const { login, register, signInWithToken } = useAuth();
   const navigate = useNavigate();
 
@@ -98,6 +100,12 @@ const Login = () => {
         
         // Regular customer registration
         result = await register(formData.name, formData.email, formData.password);
+      }
+
+      if (result.twoFactor) {
+        setTwoFactor(result.twoFactor);
+        setFormData({ ...formData, password: '' });
+        return;
       }
 
       if (result.success) {
@@ -184,6 +192,28 @@ const Login = () => {
     // Navigate to business dashboard
     navigate('/business-dashboard');
   };
+
+  if (twoFactor) {
+    return (
+      <div className="login-page">
+        <div className="login-container">
+          <div className="login-box">
+            <TwoFactorStep
+              step={twoFactor}
+              onDone={({ token, user }) => {
+                signInWithToken(token, user);
+                navigate(takeReturnTo() || '/admin', { replace: true });
+              }}
+              onCancel={(message) => {
+                setTwoFactor(null);
+                setError(message || '');
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="login-page">

@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
+import { isLiveAdminSession } from '../utils/adminAuth.js';
 
-export const authenticateAdmin = (req, res, next) => {
+export const authenticateAdmin = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
     
@@ -13,6 +14,10 @@ export const authenticateAdmin = (req, res, next) => {
     
     if (!decoded.isAdmin) {
       return res.status(403).json({ error: 'Admin access required' });
+    }
+
+    if (!(await isLiveAdminSession(decoded))) {
+      return res.status(401).json({ error: 'Please sign in again' });
     }
 
     req.user = decoded;

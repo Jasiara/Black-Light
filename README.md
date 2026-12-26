@@ -197,6 +197,7 @@ I implemented a **RESTful API architecture** because:
 - **Separation of Concerns**: Clear separation between frontend and backend allows independent development and deployment
 - **Express.js**: Lightweight, flexible framework perfect for building REST APIs with clean route definitions
 - **Middleware Pattern**: Easy to implement authentication, error handling, and request validation
+- **Two-Factor Admin Login**: The admin needs a password plus a 6-digit code from an authenticator app (or a one-time backup code). Admin sessions are stored in the database and end after 12 hours. If the phone and backup codes are both lost, set `ADMIN_2FA_RESET` to any new value on the server to set two-factor up again
 - **JWT Authentication**: Stateless authentication using JSON Web Tokens provides security without server-side session storage
 - **Scalability**: RESTful design allows the API to be consumed by multiple clients (web, mobile, etc.)
 

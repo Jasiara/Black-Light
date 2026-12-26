@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
+import { isLiveAdminSession } from '../utils/adminAuth.js';
 
-export const authenticateToken = (req, res, next) => {
+export const authenticateToken = async (req, res, next) => {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
 
@@ -8,11 +9,22 @@ export const authenticateToken = (req, res, next) => {
     return res.status(401).json({ error: 'Access token required' });
   }
 
-  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
-    if (err) {
+  let decoded;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    return res.status(403).json({ error: 'Invalid or expired token' });
+  }
+
+  try {
+    if (decoded.isAdmin && !(await isLiveAdminSession(decoded))) {
       return res.status(403).json({ error: 'Invalid or expired token' });
     }
-    req.user = user;
-    next();
-  });
+  } catch (error) {
+    console.error('Session check error:', error);
+    return res.status(500).json({ error: 'Server error' });
+  }
+
+  req.user = decoded;
+  next();
 };

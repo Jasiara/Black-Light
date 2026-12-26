@@ -24,7 +24,7 @@ api.interceptors.request.use((config) => {
 
 // On 401, clear stale token and redirect to login. Sign-in and password-reset
 // requests also answer 401 for wrong details; those pages show the error themselves.
-const HANDLES_OWN_401 = ['/auth/login', '/auth/forgot-password'];
+const HANDLES_OWN_401 = ['/auth/login', '/auth/admin/verify', '/auth/forgot-password'];
 
 api.interceptors.response.use(
   (response) => response,
@@ -42,6 +42,10 @@ export const authAPI = {
   register: (data) => api.post('/auth/register', data),
   registerBusiness: (data) => api.post('/auth/register-business', data),
   login: (data) => api.post('/auth/login', data),
+  verifyAdmin: (data) => api.post('/auth/admin/verify', data),
+  // Plain axios: the token is passed in because it is cleared from storage right after.
+  logout: (token) =>
+    axios.post(`${API_URL}/auth/logout`, {}, { headers: { Authorization: `Bearer ${token}` } }),
   getCurrentUser: () => api.get('/auth/me'),
   forgotPassword: (data) => api.post('/auth/forgot-password', data),
   updateInterests: (data) => api.post('/auth/interests', data),
@@ -90,6 +94,8 @@ export const photosAPI = {
 
 // Admin endpoints
 export const adminAPI = {
+  getTwoFactor: () => api.get('/admin/two-factor'),
+  changeTwoFactor: (code) => api.post('/admin/two-factor/change', { code }),
   getUsers: () => api.get('/admin/users'),
   deleteUser: (id) => api.delete(`/admin/users/${id}`),
   getReviews: () => api.get('/admin/reviews'),
