@@ -1,6 +1,6 @@
 .hours-editor {
-  background: #ffffff;
-  border: 1px solid #ddd;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -22,20 +22,20 @@
 
 .hours-tz-title {
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--text);
   font-size: 0.95rem;
 }
 
 .hours-tz-sub {
-  color: #888;
+  color: var(--text-muted);
   font-size: 0.8rem;
 }
 
 .hours-tz-select {
-  background: #ffffff;
-  border: 1px solid #ddd;
+  background: #fff;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  color: #1a1a1a;
+  color: var(--ink);
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
   cursor: pointer;
@@ -45,12 +45,12 @@
 
 .hours-tz-select:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--violet);
 }
 
 .hours-divider {
   height: 1px;
-  background: #e0e0e0;
+  background: var(--card-raised);
 }
 
 /* Day row */
@@ -59,7 +59,7 @@
   align-items: center;
   gap: 1rem;
   padding: 0.85rem 1.25rem;
-  border-top: 1px solid #ebebeb;
+  border-top: 1px solid var(--line);
 }
 
 .hours-day-row:first-of-type {
@@ -71,7 +71,7 @@
   width: 44px;
   height: 26px;
   border-radius: 999px;
-  background: #444;
+  background: var(--card-raised);
   border: none;
   cursor: pointer;
   position: relative;
@@ -81,7 +81,7 @@
 }
 
 .hours-toggle--on {
-  background: #3b82f6;
+  background: var(--purple);
 }
 
 .hours-toggle-thumb {
@@ -103,7 +103,7 @@
 /* Day name */
 .hours-day-name {
   font-weight: 500;
-  color: #1a1a1a;
+  color: var(--text);
   width: 100px;
   flex-shrink: 0;
   font-size: 0.95rem;
@@ -120,8 +120,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: #f8f9fa;
-  border: 1px solid #ddd;
+  background: var(--card-raised);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   padding: 0.45rem 0.75rem;
   flex: 1;
@@ -129,7 +129,7 @@
 }
 
 .hours-time-label {
-  color: #888;
+  color: var(--text-muted);
   font-size: 0.8rem;
   flex-shrink: 0;
 }
@@ -147,7 +147,7 @@
 }
 
 .hours-time-display {
-  color: #1a1a1a;
+  color: var(--text);
   font-size: 0.9rem;
   font-weight: 500;
   pointer-events: none;
@@ -160,7 +160,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: #888;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 

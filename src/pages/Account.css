@@ -1,0 +1,39 @@
+.account {
+  max-width: 500px;
+  padding-top: 28px;
+}
+
+.account p {
+  margin: 6px 0 20px;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.account nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.account nav a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.06rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account nav a:hover {
+  border-color: var(--violet);
+}
+
+.account .btn {
+  width: 100%;
+}

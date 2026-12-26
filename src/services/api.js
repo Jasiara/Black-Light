@@ -22,11 +22,14 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// On 401, clear stale token and redirect to login
+// On 401, clear stale token and redirect to login. Sign-in and password-reset
+// requests also answer 401 for wrong details; those pages show the error themselves.
+const HANDLES_OWN_401 = ['/auth/login', '/auth/forgot-password'];
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 && !HANDLES_OWN_401.includes(error.config?.url)) {
       localStorage.removeItem('token');
       window.location.href = '/login';
     }

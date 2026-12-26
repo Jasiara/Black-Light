@@ -59,6 +59,12 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Business sign-up happens outside register(); this loads that new user.
+  const signInWithToken = (newToken) => {
+    localStorage.setItem('token', newToken);
+    setToken(newToken);
+  };
+
   const logout = () => {
     localStorage.removeItem('token');
     setToken(null);
@@ -70,6 +76,7 @@ export const AuthProvider = ({ children }) => {
       user, 
       login, 
       register, 
+      signInWithToken,
       logout, 
       loading, 
       isAuthenticated: !!user,

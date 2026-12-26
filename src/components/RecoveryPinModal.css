@@ -12,7 +12,7 @@
 }
 
 .modal-content {
-  background: white;
+  background: var(--card);
   border-radius: 12px;
   max-width: 500px;
   width: 90%;
@@ -22,8 +22,8 @@
 }
 
 .recovery-pin-modal .modal-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: var(--purple);
+  color: var(--text);
   padding: 1.5rem;
   border-radius: 12px 12px 0 0;
   text-align: center;
@@ -39,26 +39,26 @@
 }
 
 .pin-display {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--purple);
   border-radius: 12px;
   padding: 2rem;
   margin-bottom: 1.5rem;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
 }
 
 .pin-number {
   font-size: 3rem;
   font-weight: bold;
-  color: white;
+  color: var(--text);
   letter-spacing: 0.5rem;
   font-family: 'Courier New', monospace;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .important-notice {
-  background: #fff3cd;
-  border: 2px solid #ffc107;
+  background: var(--card-raised);
+  border: 2px solid var(--gold);
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1rem;
@@ -66,12 +66,12 @@
 
 .important-notice h3 {
   margin-top: 0;
-  color: #856404;
+  color: var(--gold);
   font-size: 1.1rem;
 }
 
 .important-notice p {
-  color: #856404;
+  color: var(--gold);
   margin: 0.5rem 0;
 }
 
@@ -81,18 +81,18 @@
 }
 
 .important-notice li {
-  color: #856404;
+  color: var(--gold);
   margin: 0.5rem 0;
   font-weight: 500;
 }
 
 .tech-note {
-  background: #e3f2fd;
-  border-left: 4px solid #2196F3;
+  background: var(--card-raised);
+  border-left: 4px solid var(--violet);
   padding: 1rem;
   margin-bottom: 1.5rem;
   font-size: 0.9rem;
-  color: #1565c0;
+  color: var(--lilac);
   border-radius: 4px;
 }
 
@@ -114,22 +114,22 @@
 }
 
 .copy-btn {
-  background: #e0e0e0;
-  color: #333;
+  background: var(--card-raised);
+  color: var(--text);
 }
 
 .copy-btn:hover {
-  background: #d0d0d0;
+  background: var(--card-raised);
 }
 
 .close-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: var(--purple);
+  color: var(--text);
 }
 
 .close-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
 }
 
 @media (max-width: 768px) {

@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { FavoritesProvider } from './context/FavoritesContext';
 import { useState } from 'react';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
@@ -14,6 +15,7 @@ import Favorites from './pages/Favorites';
 import AdminPage from './pages/AdminPage';
 import ForgotPassword from './pages/ForgotPassword';
 import AboutUs from './pages/AboutUs';
+import Account from './pages/Account';
 import BusinessDashboard from './pages/BusinessDashboard';
 import './App.css';
 
@@ -38,6 +40,7 @@ function AppContent() {
           <Route path="/business/:id" element={<BusinessDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/account" element={<Account />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/business-dashboard" element={<BusinessDashboard />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -54,7 +57,9 @@ function App() {
     <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AuthProvider>
         <ToastProvider>
-          <AppContent />
+          <FavoritesProvider>
+            <AppContent />
+          </FavoritesProvider>
         </ToastProvider>
       </AuthProvider>
     </Router>

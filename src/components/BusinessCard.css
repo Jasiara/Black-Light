@@ -1,0 +1,143 @@
+.biz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.biz-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.biz-card,
+.biz-row {
+  position: relative;
+  display: flex;
+}
+
+.biz-card-link,
+.biz-row-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.biz-card-link:hover,
+.biz-row-link:hover {
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+.biz-card-link {
+  flex-direction: column;
+}
+
+.biz-card-art {
+  height: 108px;
+}
+
+.biz-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 12px 14px;
+}
+
+.biz-name {
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.biz-category {
+  color: var(--lilac);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.biz-card-save,
+.biz-row-save {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.biz-card-save {
+  top: 8px;
+  right: 8px;
+  background: var(--ground);
+}
+
+.biz-row-save {
+  top: 4px;
+  right: 4px;
+  background: none;
+}
+
+.biz-row-link {
+  min-height: 124px;
+}
+
+.biz-row-art {
+  flex-shrink: 0;
+  width: 84px;
+}
+
+.biz-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.biz-row-text .biz-name {
+  padding-right: 40px;
+  font-size: 1.06rem;
+}
+
+.biz-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-soft);
+}
+
+.biz-meta {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 760px) {
+  .biz-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .biz-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .biz-card-art {
+    height: 150px;
+  }
+}

@@ -1,104 +1,61 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Heart, MapPin } from 'lucide-react';
-import { favoriteAPI } from '../services/api';
+import { Link } from 'react-router-dom';
+import { Navigation } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
+import { useFavorites } from '../context/FavoritesContext';
+import { categoryStyle } from '../constants/categoryStyle';
+import { directionsUrl } from '../utils/business';
+import { todayText } from '../utils/hours';
+import BusinessArt from '../components/BusinessArt';
 import SkeletonCard from '../components/SkeletonCard';
 import './Favorites.css';
 
 const Favorites = () => {
-  const [favorites, setFavorites] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const { isAuthenticated } = useAuth();
-  const { showToast } = useToast();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      navigate('/login');
-      return;
-    }
-    loadFavorites();
-  }, [isAuthenticated]);
-
-  const loadFavorites = async () => {
-    try {
-      const response = await favoriteAPI.getAll();
-      setFavorites(response.data.favorites);
-    } catch (error) {
-      console.error('Error loading favorites:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleRemoveFavorite = async (businessId) => {
-    try {
-      await favoriteAPI.remove(businessId);
-      setFavorites(favorites.filter((fav) => fav.id !== businessId));
-      showToast('Removed from favorites');
-    } catch (error) {
-      showToast('Could not remove favorite', 'error');
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="favorites-page">
-        <div className="favorites-container">
-          <h1><Heart size={22} /> My Favorites</h1>
-          <div className="favorites-grid">
-            <SkeletonCard count={6} />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const { isAuthenticated, loading: checkingUser } = useAuth();
+  const { favorites, loading, toggleFavorite } = useFavorites();
 
   return (
-    <div className="favorites-page">
-      <div className="favorites-container">
-        <h1><Heart size={22} fill="currentColor" /> My Favorites</h1>
+    <div className="page saved">
+      <h1>Saved</h1>
 
-        {favorites.length === 0 ? (
-          <div className="no-favorites">
-            <h2>No favorites yet</h2>
-            <p>Start exploring and save your favorite businesses!</p>
-            <button onClick={() => navigate('/')} className="explore-button">
-              Explore Businesses
-            </button>
+      {checkingUser || loading ? (
+        <div className="biz-list"><SkeletonCard count={4} variant="row" /></div>
+      ) : favorites.length === 0 ? (
+        <div className="empty-state">
+          <h2>No saved places yet</h2>
+          <p>
+            {isAuthenticated
+              ? 'Tap the heart on any business to keep it here.'
+              : 'Tap the heart on any business to keep it here. Already saved some? Sign in to see them.'}
+          </p>
+          <div className="saved-empty-actions">
+            <Link to="/search" className="btn btn--gold">Explore businesses</Link>
+            {!isAuthenticated && <Link to="/login" className="btn btn--outline">Sign in</Link>}
           </div>
-        ) : (
-          <div className="favorites-grid">
-            {favorites.map((business) => (
-              <div key={business.id} className="favorite-card">
-                <img
-                  src={business.image_url || 'https://via.placeholder.com/400x300'}
-                  alt={business.name}
-                  className="favorite-image"
-                  onClick={() => navigate(`/business/${business.id}`)}
-                />
-                <div className="favorite-info">
-                  <h3 onClick={() => navigate(`/business/${business.id}`)}>
-                    {business.name}
-                  </h3>
-                  <div className="category-tags-row">
-                    <span className="favorite-category">{business.category}</span>
-                  </div>
-                  <p className="favorite-description">{business.description}</p>
-                  <p className="favorite-location">
-                    <MapPin size={13} /> {business.city}, {business.state}
-                  </p>
-                  <button onClick={() => handleRemoveFavorite(business.id)} className="remove-button">
-                    Remove from Favorites
-                  </button>
-                </div>
+        </div>
+      ) : (
+        <div className="biz-list">
+          {favorites.map((business) => (
+            <article key={business.id} className="saved-card">
+              <Link to={`/business/${business.id}`} className="saved-link">
+                <BusinessArt business={business} iconSize={26} className="saved-art" />
+                <span>
+                  <span className="biz-name">{business.name}</span>
+                  <span className="biz-category">{categoryStyle(business.category).label}</span>
+                  <span className="biz-meta">{todayText(business.hours) || business.address}</span>
+                </span>
+              </Link>
+              <div className="saved-actions">
+                <a href={directionsUrl(business)} target="_blank" rel="noopener noreferrer">
+                  <Navigation size={18} aria-hidden="true" /> Directions
+                </a>
+                <button onClick={() => toggleFavorite(business)} aria-label={`Remove ${business.name}`}>
+                  Remove
+                </button>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
