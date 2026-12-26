@@ -1,4 +1,5 @@
 import pool from '../config/db.js';
+import { isValidCategory } from '../constants/categories.js';
 
 // Real Black-owned Greensboro businesses. Addresses/phones/websites checked
 // Dec 2026 against Visit Greensboro's Black-owned dining guide and Downtown
@@ -661,6 +662,11 @@ export const seedGreensboroBusinesses = async () => {
     const businesses = GREENSBORO_BUSINESSES;
 
     // Insert businesses
+    const badCategory = businesses.find(b => !isValidCategory(b.category));
+    if (badCategory) {
+      throw new Error(`Seed business "${badCategory.name}" has unknown category "${badCategory.category}"`);
+    }
+
     for (const business of businesses) {
       await pool.query(
         `INSERT INTO businesses (

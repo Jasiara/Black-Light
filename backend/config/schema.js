@@ -1,4 +1,5 @@
 import pool from '../config/db.js';
+import { isValidCategory } from '../constants/categories.js';
 
 export const createTables = async () => {
   try {
@@ -360,6 +361,11 @@ export const seedDatabase = async () => {
     await pool.query('TRUNCATE TABLE businesses CASCADE');
 
     const sampleBusinesses = SEED_BUSINESSES;
+
+    const badCategory = sampleBusinesses.find(b => !isValidCategory(b.category));
+    if (badCategory) {
+      throw new Error(`Seed business "${badCategory.name}" has unknown category "${badCategory.category}"`);
+    }
 
     for (const business of sampleBusinesses) {
       await pool.query(

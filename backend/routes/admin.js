@@ -1,6 +1,7 @@
 import express from 'express';
 import pool from '../config/db.js';
 import { authenticateAdmin } from '../middleware/admin.js';
+import { BUSINESS_CATEGORIES, isValidCategory } from '../constants/categories.js';
 
 const router = express.Router();
 
@@ -117,6 +118,11 @@ router.put('/businesses/:id', async (req, res) => {
       longitude,
       image_url
     } = req.body;
+
+    if (category !== undefined && !isValidCategory(category)) {
+      return res.status(400).json({ error: `Invalid category. Choose one of: ${BUSINESS_CATEGORIES.join(', ')}` });
+    }
+
 
     const result = await pool.query(
       `UPDATE businesses 
