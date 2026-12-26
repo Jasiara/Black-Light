@@ -19,6 +19,12 @@ main {
   padding-top: 50px; /* offset for fixed navbar height */
 }
 
+@media (max-width: 900px) {
+  main {
+    padding-top: 0; /* navbar is sticky here, so it takes up its own space */
+  }
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
