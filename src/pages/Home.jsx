@@ -9,6 +9,8 @@ import SkeletonCard from '../components/SkeletonCard';
 import './Home.css';
 import { BUSINESS_CATEGORIES } from '../constants/categories';
 
+const FEATURED_COUNT = 8;
+
 const Home = () => {
   const [featuredBusinesses, setFeaturedBusinesses] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -28,7 +30,8 @@ const Home = () => {
   const loadFeaturedBusinesses = async () => {
     setLoading(true);
     try {
-      const response = await businessAPI.getAll({ limit: 50 });
+      // Fetch one extra to know whether to show the "Explore More" button
+      const response = await businessAPI.getAll({ limit: FEATURED_COUNT + 1 });
       setFeaturedBusinesses(response.data.businesses);
     } catch (error) {
       showToast('Could not load businesses. Please try again.', 'error');
@@ -106,12 +109,12 @@ const Home = () => {
         </h2>
         {loading ? (
           <div className="featured-grid">
-            <SkeletonCard count={9} />
+            <SkeletonCard count={FEATURED_COUNT} />
           </div>
         ) : (
           <>
             <div className="featured-grid">
-              {featuredBusinesses.slice(0, 9).map((business) => (
+              {featuredBusinesses.slice(0, FEATURED_COUNT).map((business) => (
                 <div
                   key={business.id}
                   className="business-card"
@@ -143,7 +146,7 @@ const Home = () => {
                 </div>
               ))}
             </div>
-            {featuredBusinesses.length > 9 && (
+            {featuredBusinesses.length > FEATURED_COUNT && (
               <div className="explore-more-container">
                 <button className="explore-more-btn" onClick={() => navigate('/search')}>
                   Explore More Nearby
