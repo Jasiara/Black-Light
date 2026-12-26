@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -15,6 +16,9 @@ import {
 } from '../utils/adminAuth.js';
 
 const PASSWORD_LIMIT = { limit: 10, windowMinutes: 15 };
+// Counted per account, not per visitor: a 6-digit PIN is short enough to guess
+// from many addresses at once. Signing in with the password still works meanwhile.
+const PIN_LIMIT = { limit: 5, windowMinutes: 60 };
 
 const router = express.Router();
 
@@ -49,7 +53,7 @@ router.post('/register', async (req, res) => {
     // Generate 6-digit recovery PIN
     // NOTE: This is a placeholder until email integration is implemented
     // In production, this PIN should be sent via email instead of returned in response
-    const recoveryPin = Math.floor(100000 + Math.random() * 900000).toString();
+    const recoveryPin = crypto.randomInt(100000, 1000000).toString();
 
     // Insert new user
     const result = await pool.query(
@@ -107,7 +111,7 @@ router.post('/register-business', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Generate 6-digit recovery PIN
-    const recoveryPin = Math.floor(100000 + Math.random() * 900000).toString();
+    const recoveryPin = crypto.randomInt(100000, 1000000).toString();
 
     // Insert new business owner user
     const result = await pool.query(
@@ -287,6 +291,14 @@ router.post('/forgot-password', async (req, res) => {
       return res.status(400).json({ error: 'Password must include at least one number' });
     }
 
+    if (typeof email !== 'string' || typeof recoveryPin !== 'string' || typeof newPassword !== 'string') {
+      return res.status(400).json({ error: 'Email, recovery PIN, and new password must be text' });
+    }
+
+    const limitKey = `recovery-pin:${email.toLowerCase()}`;
+    const { allowed, minutesLeft } = await countAttempt(limitKey, PIN_LIMIT);
+    if (!allowed) return tooManyAttempts(res, minutesLeft);
+
     // Find user and verify PIN
     const result = await pool.query(
       'SELECT * FROM users WHERE email = $1 AND recovery_pin = $2 AND is_admin = FALSE',
@@ -307,6 +319,8 @@ router.post('/forgot-password', async (req, res) => {
       'UPDATE users SET password = $1 WHERE id = $2',
       [hashedPassword, user.id]
     );
+
+    await clearAttempts(limitKey);
 
     res.json({ 
       message: 'Password reset successfully',
