@@ -5,6 +5,31 @@ import { BUSINESS_CATEGORIES, isValidCategory } from '../constants/categories.js
 
 const router = express.Router();
 
+// Load a business and confirm the requester owns it or is an admin.
+// Sends the error response and returns null when access is denied.
+const loadOwnedBusiness = async (req, res) => {
+  const { id } = req.params;
+  if (!/^\d+$/.test(id)) {
+    res.status(404).json({ error: 'Business not found' });
+    return null;
+  }
+
+  const result = await pool.query('SELECT * FROM businesses WHERE id = $1', [id]);
+  if (result.rows.length === 0) {
+    res.status(404).json({ error: 'Business not found' });
+    return null;
+  }
+
+  const business = result.rows[0];
+  const isOwner = business.business_owner_id !== null && business.business_owner_id === req.user.id;
+  if (!isOwner && !req.user.isAdmin) {
+    res.status(403).json({ error: 'You can only modify your own business' });
+    return null;
+  }
+
+  return business;
+};
+
 // GET all businesses with optional filters
 router.get('/', async (req, res) => {
   try {
@@ -379,7 +404,7 @@ router.post('/', authenticateToken, async (req, res) => {
   }
 });
 
-// PUT update business (protected)
+// PUT update business (protected - owner or admin only)
 router.put('/:id', authenticateToken, async (req, res) => {
   try {
     const { id } = req.params;
@@ -405,12 +430,9 @@ router.put('/:id', authenticateToken, async (req, res) => {
       return res.status(400).json({ error: `Invalid category. Choose one of: ${BUSINESS_CATEGORIES.join(', ')}` });
     }
 
-
-    // Check if business exists
-    const checkResult = await pool.query('SELECT * FROM businesses WHERE id = $1', [id]);
-    if (checkResult.rows.length === 0) {
-      return res.status(404).json({ error: 'Business not found' });
-    }
+    // Check the business exists and the user owns it (or is an admin)
+    const business = await loadOwnedBusiness(req, res);
+    if (!business) return;
 
     // hours arrives as a pre-serialized JSON string from the frontend;
     // pass it directly so PostgreSQL parses it as JSONB (no double-stringify)
@@ -461,16 +483,14 @@ router.put('/:id', authenticateToken, async (req, res) => {
   }
 });
 
-// DELETE business (protected)
+// DELETE business (protected - owner or admin only)
 router.delete('/:id', authenticateToken, async (req, res) => {
   try {
     const { id } = req.params;
 
-    // Check if business exists
-    const checkResult = await pool.query('SELECT * FROM businesses WHERE id = $1', [id]);
-    if (checkResult.rows.length === 0) {
-      return res.status(404).json({ error: 'Business not found' });
-    }
+    // Check the business exists and the user owns it (or is an admin)
+    const business = await loadOwnedBusiness(req, res);
+    if (!business) return;
 
     await pool.query('DELETE FROM businesses WHERE id = $1', [id]);
 
