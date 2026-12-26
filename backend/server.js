@@ -21,6 +21,7 @@ import analyticsRoutes from './routes/analytics.js';
 import { seedGreensboroBusinesses } from './migrations/seed_greensboro_businesses.js';
 import { cleanupPlaceholderBusinesses } from './migrations/cleanup_placeholder_businesses.js';
 import { fixBusinessCategories } from './migrations/fix_business_categories.js';
+import { backfillSeedDetails } from './migrations/backfill_seed_details.js';
 
 dotenv.config();
 
@@ -46,6 +47,7 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
   await seedDatabase();
   await seedGreensboroBusinesses();
   await fixBusinessCategories();
+  await backfillSeedDetails();
 })();
 
 // Routes
