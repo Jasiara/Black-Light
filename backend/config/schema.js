@@ -397,16 +397,6 @@ export const seedDatabase = async () => {
       );
     }
 
-    // Seed admin user
-    const bcrypt = await import('bcryptjs');
-    const hashedPassword = await bcrypt.default.hash('Admin123', 10);
-    await pool.query(
-      `INSERT INTO users (email, password, name, is_admin)
-       VALUES ($1, $2, $3, $4)
-       ON CONFLICT (email) DO NOTHING`,
-      ['admin@blacklight.com', hashedPassword, 'Admin User', true]
-    );
-
     console.log('Database seeded successfully');
   } catch (error) {
     console.error('Error seeding database:', error);

@@ -33,7 +33,7 @@ const loadOwnedBusiness = async (req, res) => {
 // GET all businesses with optional filters
 router.get('/', async (req, res) => {
   try {
-    const { category, city, search, limit = 50 } = req.query;
+    const { category, city, search, limit } = req.query;
     
     let query = 'SELECT * FROM businesses WHERE 1=1';
     const params = [];
@@ -57,8 +57,11 @@ router.get('/', async (req, res) => {
       paramCount++;
     }
 
-    query += ` ORDER BY created_at DESC LIMIT $${paramCount}`;
-    params.push(limit);
+    query += ' ORDER BY created_at DESC';
+    if (limit) {
+      query += ` LIMIT $${paramCount}`;
+      params.push(limit);
+    }
 
     const result = await pool.query(query, params);
     res.json({ businesses: result.rows, count: result.rows.length });
