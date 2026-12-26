@@ -3,6 +3,18 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import pool from '../config/db.js';
 import { authenticateToken } from '../middleware/auth.js';
+import { clientIp, countAttempt, clearAttempts, tooManyAttempts } from '../utils/attempts.js';
+import {
+  checkAdminCode,
+  confirmSetup,
+  consumeChallenge,
+  createAdminToken,
+  endAdminSession,
+  findChallenge,
+  startAdminSignIn,
+} from '../utils/adminAuth.js';
+
+const PASSWORD_LIMIT = { limit: 10, windowMinutes: 15 };
 
 const router = express.Router();
 
@@ -134,6 +146,13 @@ router.post('/login', async (req, res) => {
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return res.status(400).json({ error: 'Email and password must be text' });
+    }
+
+    const limitKey = `password:${clientIp(req)}:${email.toLowerCase()}`;
+    const { allowed, minutesLeft } = await countAttempt(limitKey, PASSWORD_LIMIT);
+    if (!allowed) return tooManyAttempts(res, minutesLeft);
 
     // Find user
     const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
@@ -147,6 +166,12 @@ router.post('/login', async (req, res) => {
     const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
       return res.status(401).json({ error: 'Invalid credentials' });
+    }
+    await clearAttempts(limitKey);
+
+    // The admin gets no token yet: a code from their phone is needed first.
+    if (user.is_admin) {
+      return res.json(await startAdminSignIn(user));
     }
 
     // Generate JWT token
@@ -163,6 +188,60 @@ router.post('/login', async (req, res) => {
     });
   } catch (error) {
     console.error('Login error:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// Second step of admin sign in: a code from the authenticator app, or a backup code
+router.post('/admin/verify', async (req, res) => {
+  try {
+    const { challenge: challengeToken, code } = req.body;
+    if (typeof challengeToken !== 'string' || typeof code !== 'string' || code.length > 64) {
+      return res.status(400).json({ error: 'Enter the code' });
+    }
+
+    const challenge = await findChallenge(challengeToken);
+    if (!challenge) {
+      return res.status(401).json({ error: 'That took too long. Please sign in again.', restart: true });
+    }
+
+    let backupCodes;
+    if (challenge.pending_secret) {
+      backupCodes = await confirmSetup(challenge, code);
+      if (!backupCodes) {
+        return res.status(401).json({ error: 'That code did not match. Wait for the next one and try again.' });
+      }
+    } else {
+      const { ok, minutesLeft } = await checkAdminCode(challenge.user_id, code);
+      if (minutesLeft) return tooManyAttempts(res, minutesLeft);
+      if (!ok) {
+        return res.status(401).json({ error: 'That code did not match. Each code works once, so wait for the next one and try again.' });
+      }
+      if (!(await consumeChallenge(challenge))) {
+        return res.status(401).json({ error: 'Please sign in again.', restart: true });
+      }
+    }
+
+    const user = { id: challenge.user_id, email: challenge.email, name: challenge.name, user_type: challenge.user_type };
+    res.json({
+      message: 'Login successful',
+      user: { id: user.id, email: user.email, name: user.name, isAdmin: true, userType: user.user_type },
+      token: await createAdminToken(user),
+      backupCodes
+    });
+  } catch (error) {
+    console.error('Admin verify error:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// Sign out. Only admin sessions are kept on the server.
+router.post('/logout', authenticateToken, async (req, res) => {
+  try {
+    if (req.user.isAdmin) await endAdminSession(req.user.sessionId);
+    res.json({ message: 'Signed out' });
+  } catch (error) {
+    console.error('Logout error:', error);
     res.status(500).json({ error: 'Server error' });
   }
 });

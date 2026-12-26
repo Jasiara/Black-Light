@@ -1,12 +1,48 @@
 import express from 'express';
 import pool from '../config/db.js';
 import { authenticateAdmin } from '../middleware/admin.js';
+import { checkAdminCode, startAuthenticatorChange } from '../utils/adminAuth.js';
+import { tooManyAttempts } from '../utils/attempts.js';
 import { BUSINESS_CATEGORIES, isValidCategory } from '../constants/categories.js';
 
 const router = express.Router();
 
 // All routes require admin authentication
 router.use(authenticateAdmin);
+
+// How many backup codes are left
+router.get('/two-factor', async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      'SELECT COUNT(*)::int AS left FROM admin_backup_codes WHERE user_id = $1',
+      [req.user.id]
+    );
+    res.json({ backupCodesLeft: rows[0].left });
+  } catch (error) {
+    console.error('Two-factor status error:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// Start moving two-factor to a new phone. Needs a current code, so an
+// unattended signed-in screen is not enough. POST /api/auth/admin/verify finishes it.
+router.post('/two-factor/change', async (req, res) => {
+  try {
+    const { code } = req.body;
+    if (typeof code !== 'string' || !code || code.length > 64) {
+      return res.status(400).json({ error: 'Enter the code' });
+    }
+    const { ok, minutesLeft } = await checkAdminCode(req.user.id, code);
+    if (minutesLeft) return tooManyAttempts(res, minutesLeft);
+    if (!ok) {
+      return res.status(400).json({ error: 'That code did not match. Each code works once, so wait for the next one and try again.' });
+    }
+    res.json(await startAuthenticatorChange(req.user));
+  } catch (error) {
+    console.error('Two-factor change error:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
 
 // Get all users
 router.get('/users', async (req, res) => {

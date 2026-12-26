@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { adminAPI } from '../services/api';
 import { useNavigate } from 'react-router-dom';
 import { BUSINESS_CATEGORIES } from '../constants/categories';
+import AdminSecurity from '../components/AdminSecurity';
 import './AdminPage.css';
 
 const AdminPage = () => {
@@ -149,6 +150,12 @@ const AdminPage = () => {
         >
           Reviews ({reviews.length})
         </button>
+        <button
+          className={activeTab === 'security' ? 'active' : ''}
+          onClick={() => setActiveTab('security')}
+        >
+          Security
+        </button>
       </div>
 
       <div className="admin-content">
@@ -156,6 +163,8 @@ const AdminPage = () => {
           <div className="loading">Loading...</div>
         ) : (
           <>
+            {activeTab === 'security' && <AdminSecurity />}
+
             {activeTab === 'businesses' && (
               <div className="businesses-list">
                 <div className="businesses-list-header">
