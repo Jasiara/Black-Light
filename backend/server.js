@@ -22,6 +22,7 @@ import { seedGreensboroBusinesses } from './migrations/seed_greensboro_businesse
 import { cleanupPlaceholderBusinesses } from './migrations/cleanup_placeholder_businesses.js';
 import { fixBusinessCategories } from './migrations/fix_business_categories.js';
 import { backfillSeedDetails } from './migrations/backfill_seed_details.js';
+import { syncAdminAccount } from './migrations/sync_admin_account.js';
 
 dotenv.config();
 
@@ -43,6 +44,7 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
   await expandImageUrlColumn();
   await addBusinessPhotosTable();
   await addBusinessEventsTable();
+  await syncAdminAccount();
   await cleanupPlaceholderBusinesses();
   await seedDatabase();
   await seedGreensboroBusinesses();

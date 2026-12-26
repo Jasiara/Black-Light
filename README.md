@@ -61,6 +61,7 @@ PORT=5000
 DATABASE_URL=postgresql://username:password@localhost:5432/blacklight
 JWT_SECRET=your_jwt_secret_key_here
 NODE_ENV=development
+ADMIN_PASSWORD=
 ```
 
 4. Create PostgreSQL database:
