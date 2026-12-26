@@ -32,6 +32,7 @@
   --lens: calc(46% + var(--torch) * 0.0485);
   position: absolute;
   inset: 0;
+  animation: lo-appear 1.6s ease-in-out both;
 }
 
 @supports (height: 1cqh) {
@@ -143,15 +144,28 @@
 }
 
 .lo-black {
+  position: relative;
+  z-index: 1; /* in front of the shade behind "Light" */
   color: #fbc03a;
   text-shadow: 0 0 1px #ffe08a, 0 0 16px rgba(255, 180, 50, 0.38), 0 0 46px rgba(255, 150, 60, 0.22);
   transition: opacity 0.6s ease-out 0.28s;
 }
 
 .lo-light {
-  color: #ffd25e;
-  text-shadow: 0 0 1px #ffedb8, 0 0 18px rgba(255, 196, 80, 0.48), 0 0 50px rgba(255, 160, 70, 0.28);
+  position: relative;
+  isolation: isolate;
+  color: #fbc03a;
+  text-shadow: 0 0 1px #ffe08a, 0 0 14px rgba(255, 180, 50, 0.22);
   transition: opacity 0.5s ease-out 0.08s;
+}
+
+/* The beam is brightest behind "gh"; this shade evens it out across the word */
+.lo-light::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.45em -0.1em -0.5em;
+  background: radial-gradient(closest-side, rgba(62, 18, 140, 0.6) 0%, rgba(62, 18, 140, 0.48) 35%, rgba(62, 18, 140, 0.16) 72%, rgba(62, 18, 140, 0) 100%);
 }
 
 /* ── Flashlight ── */
@@ -272,6 +286,10 @@
   .lo-hint {
     bottom: 16px;
   }
+}
+
+@keyframes lo-appear {
+  from { opacity: 0; }
 }
 
 @keyframes lo-idle {

@@ -155,6 +155,13 @@ const LandingOverlay = ({ onComplete }) => {
           </div>
         </div>
 
+        <div className="lo-torch">
+          <Flashlight />
+          <div className="lo-bloom" style={LENS_BLOOM} />
+          <div className="lo-haze" style={LENS_HAZE} />
+        </div>
+
+        {/* Drawn after the flashlight so the glow around the lens stays behind the letters */}
         <div className="lo-name">
           <svg className="lo-stars" viewBox="4 1 40 34" fill="currentColor">
             <polygon points="24,7 26.12,15.88 35,18 26.12,20.12 24,29 21.88,20.12 13,18 21.88,15.88" />
@@ -163,12 +170,6 @@ const LandingOverlay = ({ onComplete }) => {
           </svg>
           <span className="lo-black">Black</span>
           <span className="lo-light">Light</span>
-        </div>
-
-        <div className="lo-torch">
-          <Flashlight />
-          <div className="lo-bloom" style={LENS_BLOOM} />
-          <div className="lo-haze" style={LENS_HAZE} />
         </div>
 
         <div className="lo-flood" />
