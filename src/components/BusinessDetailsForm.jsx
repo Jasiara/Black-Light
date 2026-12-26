@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { businessAPI } from '../services/api';
 import HoursEditor from './HoursEditor';
 import './BusinessDetailsForm.css';
+import { BUSINESS_CATEGORIES } from '../constants/categories';
 
 const BusinessDetailsForm = ({ onSuccess, loading: parentLoading, prefill = {} }) => {
   const [loading, setLoading] = useState(false);
@@ -27,24 +28,7 @@ const BusinessDetailsForm = ({ onSuccess, loading: parentLoading, prefill = {} }
     community_tags: [],
   });
 
-  const categories = [
-    'Food & Restaurants',
-    'Technology',
-    'Fashion & Clothing',
-    'Health & Wellness',
-    'Beauty & Hair',
-    'Real Estate',
-    'Entertainment',
-    'Automotive',
-    'Professional Services',
-    'Retail',
-    'Arts & Culture',
-    'Education',
-    'Home & Garden',
-    'Sports & Fitness',
-    'Travel & Tourism',
-    'Music'
-  ];
+  const categories = BUSINESS_CATEGORIES;
 
   const communityTagOptions = [
     'Women-Owned',
