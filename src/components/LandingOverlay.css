@@ -197,10 +197,10 @@
 
 /* ── Hint text ───────────────────────────────────────────── */
 .lo-hint {
-  color: rgba(252, 244, 6, 0.817);
+  color: var(--gold);
   font-size: 1rem;
   font-weight: 700;
-  font-family: -apple-system, sans-serif;
+  font-family: var(--font-body);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   animation: lo-hint-in 1.2s ease-out 1s both;

@@ -1,99 +1,31 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { businessAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
-import './RecommendedForYou.css';
+import { BusinessCard } from './BusinessCard';
 
+const RECOMMENDED_COUNT = 4;
+
+// Picks based on the interests chosen at sign-up. Shows nothing until there are some.
 const RecommendedForYou = () => {
   const [businesses, setBusinesses] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
 
   useEffect(() => {
-    console.log('RecommendedForYou - isAuthenticated:', isAuthenticated);
-    if (isAuthenticated) {
-      loadRecommendedBusinesses();
-    } else {
-      setLoading(false);
-    }
+    if (!isAuthenticated) return;
+    businessAPI
+      .getRecommended({ limit: RECOMMENDED_COUNT })
+      .then((response) => setBusinesses(response.data.businesses || []))
+      .catch(() => setBusinesses([]));
   }, [isAuthenticated]);
 
-  const loadRecommendedBusinesses = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      console.log('Loading recommended businesses...');
-      const response = await businessAPI.getRecommended({ limit: 6 });
-      console.log('Recommended businesses response:', response.data);
-      setBusinesses(response.data.businesses || []);
-    } catch (err) {
-      console.error('Error loading recommended businesses:', err);
-      setError('Could not load recommendations');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (!isAuthenticated || loading) {
-    return null;
-  }
-
-  if (error || !businesses || businesses.length === 0) {
-    console.log('No recommendations to show. Error:', error, 'Businesses:', businesses);
-    return null;
-  }
+  if (!isAuthenticated || businesses.length === 0) return null;
 
   return (
-    <section className="recommended-section">
-      <div className="recommended-header">
-        <h2>🎯 Recommended For You</h2>
-        <p className="recommended-subtitle">Based on your interests</p>
-      </div>
-
-      <div className="recommended-grid">
+    <section>
+      <h2>Picked for you</h2>
+      <div className="biz-grid">
         {businesses.map((business) => (
-          <div
-            key={business.id}
-            className="recommended-card"
-            onClick={() => navigate(`/business/${business.id}`)}
-          >
-            <div className="recommended-image-wrapper">
-              <img
-                src={business.image_url || 'https://via.placeholder.com/400x300?text=Business'}
-                alt={business.name}
-                className="recommended-image"
-              />
-              <div className="recommended-overlay">
-                <span className="view-button">View Details</span>
-              </div>
-            </div>
-
-            <div className="recommended-content">
-              <h3 className="recommended-name">{business.name}</h3>
-              <p className="recommended-category">{business.category}</p>
-
-              <div className="recommended-location">
-                <span className="location-icon">📍</span>
-                <p>
-                  {business.city}
-                  {business.state && `, ${business.state}`}
-                </p>
-              </div>
-
-              {business.description && (
-                <p className="recommended-description">{business.description.substring(0, 80)}...</p>
-              )}
-
-              {business.phone && (
-                <div className="recommended-contact">
-                  <span className="phone-icon">📞</span>
-                  <a href={`tel:${business.phone}`}>{business.phone}</a>
-                </div>
-              )}
-            </div>
-          </div>
+          <BusinessCard key={business.id} business={business} />
         ))}
       </div>
     </section>

@@ -1,338 +1,136 @@
-import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Search as SearchIcon, SlidersHorizontal, Clock, TrendingUp, MapPin, Phone, Star, Tag, Map, List } from 'lucide-react';
-import { businessAPI } from '../services/api';
-import MapComponent from '../components/Map';
+import { useMemo, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { List, Map as MapIcon, Search as SearchIcon } from 'lucide-react';
+import { useBusinesses } from '../hooks/useBusinesses';
+import { categoryStyle } from '../constants/categoryStyle';
+import { BUSINESS_CATEGORIES } from '../constants/categories';
+import { byName, matchesSearch } from '../utils/business';
+import { BusinessRow } from '../components/BusinessCard';
+import BusinessMap from '../components/Map';
 import SkeletonCard from '../components/SkeletonCard';
 import './Search.css';
-import { BUSINESS_CATEGORIES } from '../constants/categories';
 
 const Search = () => {
-  const [businesses, setBusinesses] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [showMap, setShowMap] = useState(false);
-  const [showFilters, setShowFilters] = useState(false);
+  const { businesses, loading, failed, reload } = useBusinesses();
+  // Kept in the address so Back and shared links bring back the same results
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const [selectedId, setSelectedId] = useState(null);
 
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
-  const [filteredBusinesses, setFilteredBusinesses] = useState([]);
+  // The box keeps its own copy because the address updates a moment behind the typing
+  const location = useLocation();
+  const [query, setQuery] = useState(searchParams.get('search') || '');
+  const [seenKey, setSeenKey] = useState(location.key);
+  if (location.key !== seenKey) {
+    setSeenKey(location.key);
+    if (!location.state?.fromFilters) setQuery(searchParams.get('search') || '');
+  }
 
-  const [filters, setFilters] = useState({
-    category: searchParams.get('category') || '',
-    distance: '',
-    minRating: 0,
-    openNow: false,
-    communityTags: [],
-    priceRange: 'all',
-    onlyPromotions: false,
-    services: [],
-  });
+  const category = searchParams.get('category') || '';
+  const showMap = searchParams.get('view') === 'map';
 
-  const [sortBy, setSortBy] = useState('nearest');
-  const [recentSearches, setRecentSearches] = useState(
-    JSON.parse(localStorage.getItem('recentSearches')) || []
+  const setParam = (name, value) => {
+    const next = new URLSearchParams(searchParams);
+    if (query) next.set('search', query);
+    else next.delete('search');
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setSearchParams(next, { replace: true, state: { fromFilters: true } });
+  };
+
+  // Only categories that have listings, busiest first
+  const categories = useMemo(() => {
+    const count = (name) => businesses.filter((b) => b.category === name).length;
+    return BUSINESS_CATEGORIES.filter((name) => count(name) > 0).sort((a, b) => count(b) - count(a));
+  }, [businesses]);
+
+  const results = useMemo(
+    () => businesses
+      .filter((b) => (!category || b.category === category) && matchesSearch(b, query))
+      .sort(byName),
+    [businesses, category, query]
   );
-  const [showSuggestions, setShowSuggestions] = useState(false);
 
-  const categories = ['All', ...BUSINESS_CATEGORIES];
-
-  const communityTagOptions = ['Women-Owned', 'Family-Owned', 'Vegan-Friendly', 'Kid-Friendly', 'LGBTQ-Owned', 'New Business'];
-  const serviceOptions = ['Delivery', 'Online Booking', 'Braiding', 'Takeout', 'Walk-ins', 'Appointments', 'Catering'];
-  const trendingSearches = ['Soul Food', 'Hair Services', 'Tech Startups', 'Fashion Boutiques', 'Wellness Centers'];
-
-  useEffect(() => { loadBusinesses(); }, [searchParams]);
-  useEffect(() => { applyFiltersAndSort(); }, [businesses, filters, sortBy]);
-
-  const loadBusinesses = async () => {
-    setLoading(true);
-    try {
-      const params = {};
-      const search = searchParams.get('search');
-      const category = searchParams.get('category');
-      const city = searchParams.get('city');
-      if (search) params.search = search;
-      if (category) params.category = category;
-      if (city) params.city = city;
-      const response = await businessAPI.getAll(params);
-      setBusinesses(response.data.businesses || []);
-    } catch (error) {
-      console.error('Error loading businesses:', error);
-      setBusinesses([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const applyFiltersAndSort = () => {
-    let filtered = [...businesses];
-    if (filters.category && filters.category !== 'All') {
-      filtered = filtered.filter(b => b.category === filters.category);
-    }
-    if (filters.minRating > 0) {
-      filtered = filtered.filter(b => (b.rating || 0) >= filters.minRating);
-    }
-    if (filters.onlyPromotions) {
-      filtered = filtered.filter(b => b.hasActivePromotions);
-    }
-    if (filters.communityTags && filters.communityTags.length > 0) {
-      filtered = filtered.filter(b => {
-        const businessTags = b.community_tags || [];
-        return filters.communityTags.some(tag => businessTags.includes(tag));
-      });
-    }
-    if (sortBy === 'nearest') {
-      filtered.sort((a, b) => {
-        const distA = Math.sqrt(Math.pow(a.latitude || 0, 2) + Math.pow(a.longitude || 0, 2));
-        const distB = Math.sqrt(Math.pow(b.latitude || 0, 2) + Math.pow(b.longitude || 0, 2));
-        return distA - distB;
-      });
-    } else if (sortBy === 'highestRated') {
-      filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    } else if (sortBy === 'mostPopular') {
-      filtered.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
-    } else if (sortBy === 'newest') {
-      filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-    }
-    setFilteredBusinesses(filtered);
-  };
-
-  const handleSearch = (query) => {
-    setSearchQuery(query);
-    setShowSuggestions(true);
-    const updated = [query, ...recentSearches.filter(s => s !== query)].slice(0, 5);
-    setRecentSearches(updated);
-    localStorage.setItem('recentSearches', JSON.stringify(updated));
-  };
-
-  const performSearch = (query) => {
-    setShowSuggestions(false);
-    const params = new URLSearchParams();
-    if (query) params.append('search', query);
-    setSearchParams(params);
-  };
-
-  const handleFilterChange = (filterName, value) => {
-    setFilters(prev => ({ ...prev, [filterName]: value }));
-  };
-
-  const handleCommunityTagToggle = (tag) => {
-    setFilters(prev => ({
-      ...prev,
-      communityTags: prev.communityTags.includes(tag)
-        ? prev.communityTags.filter(t => t !== tag)
-        : [...prev.communityTags, tag]
-    }));
-  };
+  const selected = results.find((b) => b.id === selectedId);
+  const countText = results.length === 1 ? '1 business' : `${results.length} businesses`;
 
   return (
-    <div className="search-page">
-      <div className="search-container">
-        {/* Smart Search Bar */}
-        <div className="search-bar-wrapper">
-          <div className="smart-search-bar">
-            <SearchIcon size={18} className="search-icon" />
-            <input
-              type="text"
-              placeholder="Search Black-owned businesses near you…"
-              value={searchQuery}
-              onChange={(e) => handleSearch(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && performSearch(searchQuery)}
-              className="search-input-enhanced"
-            />
-            <button className="filter-toggle-btn" onClick={() => setShowFilters(!showFilters)}>
-              <SlidersHorizontal size={15} />
-              Filters
-            </button>
-          </div>
+    <div className="page explore">
+      <h1>Explore</h1>
 
-          {showSuggestions && (
-            <div className="suggestions-panel">
-              {recentSearches.length > 0 && (
-                <div className="suggestions-section">
-                  <h4>Recent Searches</h4>
-                  {recentSearches.map((search, idx) => (
-                    <button key={idx} className="suggestion-item" onClick={() => performSearch(search)}>
-                      <Clock size={14} /> {search}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <div className="suggestions-section">
-                <h4>Trending Searches</h4>
-                {trendingSearches.map((trend, idx) => (
-                  <button key={idx} className="suggestion-item" onClick={() => performSearch(trend)}>
-                    <TrendingUp size={14} /> {trend}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Advanced Filters */}
-        {showFilters && (
-          <div className="filters-panel">
-            <div className="filters-grid">
-              <div className="filter-section">
-                <h4>Category</h4>
-                <select value={filters.category} onChange={(e) => handleFilterChange('category', e.target.value)} className="filter-select">
-                  {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
-                </select>
-              </div>
-              <div className="filter-section">
-                <h4>Distance</h4>
-                <div className="filter-options">
-                  {['all', '1', '5', '10'].map(dist => (
-                    <button key={dist} className={`filter-option ${filters.distance === dist ? 'active' : ''}`} onClick={() => handleFilterChange('distance', dist)}>
-                      {dist === 'all' ? 'All Distances' : `Within ${dist} mi`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="filter-section">
-                <h4>Minimum Rating</h4>
-                <div className="filter-options">
-                  {[0, 3, 4, 5].map(rating => (
-                    <button key={rating} className={`filter-option ${filters.minRating === rating ? 'active' : ''}`} onClick={() => handleFilterChange('minRating', rating)}>
-                      {rating === 0 ? 'All' : `${rating}★+`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="filter-section">
-                <h4>Availability</h4>
-                <label className="checkbox-label">
-                  <input type="checkbox" checked={filters.openNow} onChange={(e) => handleFilterChange('openNow', e.target.checked)} />
-                  Open Now
-                </label>
-              </div>
-              <div className="filter-section wide">
-                <h4>Community Tags</h4>
-                <div className="tag-options">
-                  {communityTagOptions.map(tag => (
-                    <button key={tag} className={`tag-option ${filters.communityTags.includes(tag) ? 'active' : ''}`} onClick={() => handleCommunityTagToggle(tag)}>
-                      {tag}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="filter-section">
-                <h4>Price Range</h4>
-                <select value={filters.priceRange} onChange={(e) => handleFilterChange('priceRange', e.target.value)} className="filter-select">
-                  <option value="all">All Prices</option>
-                  <option value="budget">Budget Friendly</option>
-                  <option value="moderate">Moderate</option>
-                  <option value="premium">Premium</option>
-                </select>
-              </div>
-              <div className="filter-section">
-                <h4>Promotions</h4>
-                <label className="checkbox-label">
-                  <input type="checkbox" checked={filters.onlyPromotions} onChange={(e) => handleFilterChange('onlyPromotions', e.target.checked)} />
-                  Active Promotions Only
-                </label>
-              </div>
-              <div className="filter-section wide">
-                <h4>Services</h4>
-                <div className="service-options">
-                  {serviceOptions.map(service => (
-                    <button
-                      key={service}
-                      className={`service-option ${filters.services.includes(service) ? 'active' : ''}`}
-                      onClick={() => setFilters(prev => ({
-                        ...prev,
-                        services: prev.services.includes(service)
-                          ? prev.services.filter(s => s !== service)
-                          : [...prev.services, service]
-                      }))}
-                    >
-                      {service}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Results Header */}
-        <div className="results-header">
-          <div className="results-info">
-            <h2>Search Results</h2>
-            <p>{loading ? 'Searching…' : `Found ${filteredBusinesses.length} businesses`}</p>
-          </div>
-          <div className="results-actions">
-            <div className="sort-by">
-              <label htmlFor="sort-select">Sort By:</label>
-              <select id="sort-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="sort-select">
-                <option value="nearest">Nearest</option>
-                <option value="highestRated">Highest Rated</option>
-                <option value="mostPopular">Most Popular</option>
-                <option value="newest">Newest</option>
-              </select>
-            </div>
-            <button onClick={() => setShowMap(!showMap)} className="toggle-map-btn">
-              {showMap ? <><List size={15} /> List</> : <><Map size={15} /> Map</>}
-            </button>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="results-grid">
-            <SkeletonCard count={6} />
-          </div>
-        ) : filteredBusinesses.length === 0 ? (
-          <div className="no-results">
-            <h2>No businesses found</h2>
-            <p>Try adjusting your search criteria or filters</p>
-          </div>
-        ) : (
-          <>
-            {showMap && (
-              <div className="map-section">
-                <MapComponent businesses={filteredBusinesses} />
-              </div>
-            )}
-            <div className="results-grid">
-              {filteredBusinesses.map((business) => (
-                <div key={business.id} className="result-card" onClick={() => navigate(`/business/${business.id}`)}>
-                  <div className="card-image-wrapper">
-                    <img
-                      src={business.image_url || 'https://via.placeholder.com/400x300'}
-                      alt={business.name}
-                      className="result-image"
-                    />
-                    {business.hasActivePromotions && (
-                      <span className="promo-badge"><Tag size={12} /> Promotion</span>
-                    )}
-                  </div>
-                  <div className="result-info">
-                    <h3>{business.name}</h3>
-                    <span className="result-category">{business.category}</span>
-                    {business.rating && (
-                      <div className="result-rating"><Star size={13} fill="currentColor" /> {business.rating}</div>
-                    )}
-                    <p className="result-description">{business.description}</p>
-                    <div className="result-details">
-                      <p><MapPin size={13} /> {business.address}</p>
-                      <p>{business.city}, {business.state} {business.zip_code}</p>
-                      {business.phone && <p><Phone size={13} /> {business.phone}</p>}
-                    </div>
-                    {business.community_tags && business.community_tags.length > 0 && (
-                      <div className="result-tags">
-                        {business.community_tags.map((tag, idx) => (
-                          <span key={idx} className="result-tag">{tag}</span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
+      <div className="explore-search" role="search">
+        <SearchIcon size={20} aria-hidden="true" />
+        <input
+          type="search"
+          aria-label="Search businesses"
+          placeholder="Search by name or type"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setParam('search', e.target.value);
+          }}
+        />
       </div>
+
+      <div className="chips" role="group" aria-label="Category">
+        {['', ...categories].map((name) => (
+          <button
+            key={name || 'all'}
+            type="button"
+            className="chip"
+            aria-pressed={category === name}
+            onClick={() => setParam('category', name)}
+          >
+            {name ? categoryStyle(name).label : 'All'}
+          </button>
+        ))}
+      </div>
+
+      <div className="explore-bar">
+        <p aria-live="polite">{loading ? 'Loading…' : failed ? '' : countText}</p>
+        <div className="view-switch" role="group" aria-label="View">
+          <button type="button" aria-pressed={!showMap} onClick={() => setParam('view', '')}>
+            <List size={18} aria-hidden="true" /> List
+          </button>
+          <button type="button" aria-pressed={showMap} onClick={() => setParam('view', 'map')}>
+            <MapIcon size={18} aria-hidden="true" /> Map
+          </button>
+        </div>
+      </div>
+
+      {failed && (
+        <div className="empty-state">
+          <h2>We couldn&apos;t load the businesses</h2>
+          <p>Check your connection, then try again.</p>
+          <button className="btn btn--gold" onClick={reload}>Try again</button>
+        </div>
+      )}
+
+      {loading && <div className="biz-list"><SkeletonCard count={6} variant="row" /></div>}
+
+      {!loading && !failed && results.length === 0 && (
+        <div className="empty-state">
+          <h2>Nothing matches that search</h2>
+          <p>Try a shorter word, or look through everything.</p>
+          <button className="btn btn--gold" onClick={() => setSearchParams({}, { replace: true })}>
+            Show all {businesses.length}
+          </button>
+        </div>
+      )}
+
+      {results.length > 0 && showMap && (
+        <>
+          <BusinessMap businesses={results} selectedId={selectedId} onSelect={setSelectedId} />
+          {selected
+            ? <div className="map-pick"><BusinessRow business={selected} /></div>
+            : <p className="map-hint">Tap a pin to see the business.</p>}
+        </>
+      )}
+
+      {results.length > 0 && !showMap && (
+        <div className="biz-list">
+          {results.map((business) => <BusinessRow key={business.id} business={business} />)}
+        </div>
+      )}
     </div>
   );
 };

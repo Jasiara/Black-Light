@@ -1,15 +1,19 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authAPI } from '../services/api';
+import { takeReturnTo } from '../utils/pendingAction';
 import RecoveryPinModal from '../components/RecoveryPinModal';
 import SelectInterests from '../components/SelectInterests';
 import BusinessDetailsForm from '../components/BusinessDetailsForm';
 import './Login.css';
 
+// /login signs in, /login?mode=register makes an account, /login?mode=business adds a business
 const Login = () => {
-  const [isLogin, setIsLogin] = useState(true);
-  const [isBusinessMode, setIsBusinessMode] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const mode = searchParams.get('mode');
+  const isBusinessMode = mode === 'business';
+  const isLogin = !isBusinessMode && mode !== 'register';
   const [showInterestsSelection, setShowInterestsSelection] = useState(false);
   const [showBusinessDetailsForm, setShowBusinessDetailsForm] = useState(false);
   const [formData, setFormData] = useState({
@@ -22,8 +26,13 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [showPinModal, setShowPinModal] = useState(false);
   const [recoveryPin, setRecoveryPin] = useState('');
-  const { login, register } = useAuth();
+  const { login, register, signInWithToken } = useAuth();
   const navigate = useNavigate();
+
+  const switchMode = (nextMode) => {
+    setSearchParams(nextMode ? { mode: nextMode } : {}, { replace: true });
+    setError('');
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -75,7 +84,7 @@ const Login = () => {
           });
           
           if (response.data && response.data.token) {
-            localStorage.setItem('token', response.data.token);
+            signInWithToken(response.data.token);
             setRecoveryPin(response.data.recoveryPin);
             setShowPinModal(true);
             setLoading(false);
@@ -104,7 +113,10 @@ const Login = () => {
         
         // Redirect based on user type
         const user = JSON.parse(atob(localStorage.getItem('token').split('.')[1]));
-        if (user.isAdmin) {
+        const returnTo = takeReturnTo();
+        if (returnTo) {
+          navigate(returnTo, { replace: true });
+        } else if (user.isAdmin) {
           navigate('/admin');
         } else if (user.userType === 'business_owner') {
           navigate('/business-dashboard');
@@ -114,7 +126,7 @@ const Login = () => {
       } else {
         setError(result.error);
       }
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred');
     } finally {
       setLoading(false);
@@ -129,9 +141,9 @@ const Login = () => {
         // Show business details form instead of navigating to dashboard
         setShowBusinessDetailsForm(true);
       } else {
-        navigate('/');
+        navigate(takeReturnTo() || '/', { replace: true });
       }
-    } catch (err) {
+    } catch {
       navigate('/');
     }
   };
@@ -153,11 +165,11 @@ const Login = () => {
           return;
         }
         
-        // If no PIN stored, redirect to home
-        navigate('/');
+        // If no PIN stored, go back to where they were
+        navigate(takeReturnTo() || '/', { replace: true });
         setShowInterestsSelection(false);
       }
-    } catch (err) {
+    } catch {
       setError('Failed to save interests. Please try again.');
       setShowInterestsSelection(false);
     } finally {
@@ -201,13 +213,13 @@ const Login = () => {
       
       <div className="login-container">
         <div className="login-box">
-          <h1>{isLogin ? 'Welcome Back' : isBusinessMode ? 'Add Your Business' : 'Create Account'}</h1>
+          <h1>{isLogin ? 'Sign in' : isBusinessMode ? 'Add your business' : 'Create an account'}</h1>
           <p className="login-subtitle">
             {isLogin
-              ? 'Login to save favorites and write reviews'
+              ? 'You only need an account to save places or write reviews.'
               : isBusinessMode
-              ? 'Register your business and connect with customers'
-              : 'Join us to discover Black-owned businesses'}
+              ? 'Make a business account, then fill in your listing.'
+              : 'Save places and write reviews.'}
           </p>
 
           {error && <div className="error-message">{error}</div>}
@@ -223,7 +235,7 @@ const Login = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required={!isLogin}
-                  placeholder={isBusinessMode ? "Enter your name" : "Enter your name"}
+                  placeholder="Enter your name"
                 />
               </div>
             )}
@@ -269,14 +281,14 @@ const Login = () => {
                 minLength={8}
               />
               {!isLogin && (
-                <small style={{ color: '#666', fontSize: '0.875rem' }}>
+                <small className="field-hint">
                   Must be at least 8 characters and include at least one number
                 </small>
               )}
             </div>
 
-            <button type="submit" className="submit-button" disabled={loading}>
-              {loading ? 'Please wait...' : isLogin ? 'Login' : isBusinessMode ? 'Create Business Account' : 'Register'}
+            <button type="submit" className="btn btn--gold submit-button" disabled={loading}>
+              {loading ? 'Please wait...' : isLogin ? 'Sign in' : isBusinessMode ? 'Create business account' : 'Create account'}
             </button>
           </form>
 
@@ -287,47 +299,22 @@ const Login = () => {
           )}
 
           <div className="toggle-form">
-            <p>
-              {isLogin ? "Don't have an account? " : 'Already have an account? '}
-              <button 
-                onClick={() => {
-                  setIsLogin(!isLogin);
-                  setIsBusinessMode(false);
-                  setError('');
-                }} 
-                className="toggle-button"
-              >
-                {isLogin ? 'Register' : 'Login'}
+            <p>{isLogin ? 'New here?' : 'Already have an account?'}</p>
+            <button
+              type="button"
+              className="btn btn--outline"
+              onClick={() => switchMode(isLogin ? 'register' : null)}
+            >
+              {isLogin ? 'Create an account' : 'Sign in'}
+            </button>
+            {!isBusinessMode ? (
+              <button type="button" className="btn btn--plain" onClick={() => switchMode('business')}>
+                Add your business
               </button>
-            </p>
-            {isLogin && (
-              <p>
-                {"Want to add your business? "}
-                <button 
-                  onClick={() => {
-                    setIsLogin(false);
-                    setIsBusinessMode(true);
-                    setError('');
-                  }} 
-                  className="toggle-button"
-                >
-                  Add your business
-                </button>
-              </p>
-            )}
-            {!isLogin && isBusinessMode && (
-              <p>
-                {"Looking to create a customer account? "}
-                <button 
-                  onClick={() => {
-                    setIsBusinessMode(false);
-                    setError('');
-                  }} 
-                  className="toggle-button"
-                >
-                  Register as customer
-                </button>
-              </p>
+            ) : (
+              <button type="button" className="btn btn--plain" onClick={() => switchMode('register')}>
+                Create a customer account instead
+              </button>
             )}
           </div>
         </div>

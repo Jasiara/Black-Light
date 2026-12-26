@@ -1,39 +1,33 @@
 .map-container {
+  /* Keeps the map's own layers below the header and tab bar */
+  isolation: isolate;
   width: 100%;
-  height: 500px;
-  border-radius: 8px;
+  height: 430px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--card);
+  font-family: inherit;
 }
 
-.map-popup h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.1rem;
-  color: #1a1a1a;
+.map-pin {
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 0 1.5px var(--ground);
 }
 
-.popup-category {
-  display: inline-block;
-  background-color: #ffd700;
-  color: #1a1a1a;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
+.map-pin--selected {
+  border-color: var(--ground);
+  background: var(--gold);
+  box-shadow: 0 0 0 2px #fff;
 }
 
-.map-popup p {
-  margin: 0.25rem 0;
-  font-size: 0.875rem;
-  color: #666;
-}
-
-/* Leaflet custom styling */
-.leaflet-popup-content-wrapper {
-  border-radius: 8px;
-}
-
-.leaflet-popup-content {
-  margin: 1rem;
+.map-container .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  background: var(--ground);
+  color: var(--gold);
+  border-color: var(--line);
 }

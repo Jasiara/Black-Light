@@ -1,130 +1,125 @@
 .navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background-color: #1a1a1a;
-  padding: 0.75rem 2rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
 }
 
 .nav-container {
-  max-width: 1200px;
-  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--page);
+  min-height: var(--nav-height);
+  margin: 0 auto;
+  padding: 8px 20px;
 }
 
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #ffd700;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-logo-stars {
-  width: 40px;
-  height: 30px;
+  width: 34px;
+  height: 26px;
   flex-shrink: 0;
-  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.5));
 }
 
-.nav-menu {
+.nav-wide {
+  display: none;
+}
+
+.nav-link,
+.tabbar-link {
   display: flex;
-  gap: 1.1rem;
   align-items: center;
-  flex-wrap: nowrap;
-}
-
-.nav-link {
-  color: #ccc;
+  color: #d9cfe8;
+  font-weight: 600;
+  line-height: 1;
   text-decoration: none;
-  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.tabbar-link:hover {
+  color: var(--text);
+}
+
+.nav-link[aria-current],
+.tabbar-link[aria-current] {
+  background: var(--purple);
+  color: var(--text);
+}
+
+.nav-signin {
   display: flex;
   align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--violet);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: var(--ground);
+  border-top: 1px solid var(--line);
+}
+
+.tabbar-link {
+  flex-direction: column;
+  justify-content: center;
   gap: 5px;
-  padding-bottom: 3px;
-  border-bottom: 2px solid transparent;
+  min-height: 54px;
+  border-radius: 12px;
+  font-size: 0.8125rem;
 }
 
-.nav-link:hover {
-  color: #ffd700;
-}
-
-.nav-link--active {
-  color: #ffd700;
-  border-bottom-color: #ffd700;
-}
-
-.admin-link {
-  background-color: #ff6b6b;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  font-weight: 500;
-}
-
-.admin-link:hover {
-  background-color: #ff5252;
-  color: #fff;
-}
-
-.nav-user {
-  color: #ffd700;
-  font-weight: 500;
-}
-
-.nav-button {
-  background-color: #ffd700;
-  color: #1a1a1a;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.3s;
-}
-
-.nav-button:hover {
-  background-color: #ffed4e;
-}
-
-.nav-logo-badge {
-  font-size: 0.65rem;
-  font-weight: 800;
-  color: #ffd700;
-  text-transform: lowercase;
-  letter-spacing: 1px;
-  align-self: center;
-  margin-left: 2px;
-  margin-top: 6px;
-}
-
-/* Tablets and phones: let the links wrap instead of running off the screen.
-   Sticky (not fixed) so a taller navbar pushes the page down; see App.css. */
-@media (max-width: 900px) {
-  .navbar {
-    position: sticky;
-    padding: 0.75rem 1rem;
+@media (min-width: 760px) {
+  .nav-wide {
+    display: flex;
+    gap: 6px;
   }
 
-  .nav-container {
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
+  .nav-link {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
   }
 
-  .nav-logo,
-  .nav-link,
-  .nav-user {
-    white-space: nowrap;
+  .nav-signin,
+  .tabbar {
+    display: none;
   }
+}
 
-  .nav-menu {
-    flex-wrap: wrap;
-    gap: 0.5rem 1.1rem;
+/* Owners and admins have extra links, so drop the icons before they wrap */
+@media (min-width: 760px) and (max-width: 899px) {
+  .nav-link svg {
+    display: none;
   }
 }

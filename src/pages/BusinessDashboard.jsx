@@ -169,7 +169,7 @@ const EditBusinessModal = ({ business, onClose, onSaved }) => {
                   <label>Upload Image</label>
                   <input type="file" accept="image/*" onChange={handleImageFile} />
                 </div>
-                <p style={{ margin: 0, textAlign: 'center', color: '#888', fontSize: '0.85rem' }}>OR</p>
+                <p style={{ margin: 0, textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>OR</p>
                 <div className="edit-form-group">
                   <label>Image URL</label>
                   <input type="url" value={form.image_url.startsWith('data:') ? '' : form.image_url} onChange={handleImageUrl} placeholder="https://example.com/image.jpg" />
@@ -718,9 +718,9 @@ const BusinessDashboard = () => {
                     <div className="bd-card" style={{ marginTop: '1.5rem' }}>
                       <h3 className="bd-card-title">Engagement Breakdown</h3>
                       {[
-                        { label: 'Page Visits', count: analytics.visits, color: '#667eea' },
-                        { label: 'Favorites', count: analytics.favorites, color: '#f59e0b' },
-                        { label: 'Website Clicks', count: analytics.website_clicks, color: '#10b981' },
+                        { label: 'Page Visits', count: analytics.visits, color: 'var(--violet)' },
+                        { label: 'Favorites', count: analytics.favorites, color: 'var(--gold)' },
+                        { label: 'Website Clicks', count: analytics.website_clicks, color: 'var(--success)' },
                       ].map(row => {
                         const total = analytics.visits + analytics.favorites + analytics.website_clicks || 1;
                         const pct = Math.round((row.count / total) * 100);

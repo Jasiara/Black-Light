@@ -29,7 +29,7 @@ export const ToastProvider = ({ children }) => {
               {toast.type === 'info'    && <Info size={16} />}
             </span>
             <span className="toast-msg">{toast.message}</span>
-            <button className="toast-close" onClick={() => dismiss(toast.id)}>
+            <button className="toast-close" aria-label="Dismiss" onClick={() => dismiss(toast.id)}>
               <X size={14} />
             </button>
           </div>

@@ -33,9 +33,9 @@ const Footer = () => {
             <h4>Quick Links</h4>
             <ul>
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/search">Browse Businesses</Link></li>
-              <li><Link to="/favorites">Favorites</Link></li>
-              <li><Link to="/login">Login / Sign Up</Link></li>
+              <li><Link to="/search">Explore</Link></li>
+              <li><Link to="/favorites">Saved</Link></li>
+              <li><Link to="/login">Sign in</Link></li>
             </ul>
           </div>
 
@@ -43,10 +43,10 @@ const Footer = () => {
           <div className="footer-section">
             <h4>For Business Owners</h4>
             <ul>
-              <li><a href="#add-business">Add Your Business</a></li>
-              <li><a href="#dashboard">Business Dashboard</a></li>
-              <li><a href="#promotions">Manage Promotions</a></li>
-              <li><a href="#reviews">View Reviews</a></li>
+              <li><Link to="/login?mode=business">Add Your Business</Link></li>
+              <li><Link to="/business-dashboard">Business Dashboard</Link></li>
+              <li><Link to="/business-dashboard">Manage Promotions</Link></li>
+              <li><Link to="/business-dashboard">View Reviews</Link></li>
             </ul>
           </div>
 

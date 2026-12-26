@@ -1,49 +1,40 @@
-import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { Heart, MapPin, Phone, Mail, Globe, Star } from 'lucide-react';
-import { businessAPI, reviewAPI, favoriteAPI, photosAPI, analyticsAPI } from '../services/api';
+import { useCallback, useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Globe, Navigation, Phone, Star } from 'lucide-react';
+import { analyticsAPI, businessAPI, photosAPI, reviewAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useFavorites } from '../context/FavoritesContext';
 import { useToast } from '../context/ToastContext';
+import { categoryStyle } from '../constants/categoryStyle';
+import { cityLine, directionsUrl, ownPhoto, tagsOf, websiteUrl } from '../utils/business';
+import { weeklyHours } from '../utils/hours';
+import { clearPending, readPending } from '../utils/pendingAction';
 import Map from '../components/Map';
+import SaveButton from '../components/SaveButton';
 import SkeletonCard from '../components/SkeletonCard';
 import './BusinessDetail.css';
-
-const DAY_ORDER = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-
-const formatHoursTime = (timeStr) => {
-  // Converts "09:00 - 17:30" → "9:00 AM - 5:30 PM", passes through "Closed" unchanged
-  if (!timeStr || timeStr === 'Closed') return timeStr;
-  return timeStr.replace(/(\d{1,2}):(\d{2})/g, (_, h, m) => {
-    const hour = parseInt(h, 10);
-    const ampm = hour >= 12 ? 'PM' : 'AM';
-    const h12 = hour % 12 || 12;
-    return `${h12}:${m} ${ampm}`;
-  });
-};
 
 const BusinessDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isAuthenticated, user } = useAuth();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
+  const { askToSignIn } = useFavorites();
   const { showToast } = useToast();
   const [business, setBusiness] = useState(null);
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(() => {
+    // Back from signing in to write a review
+    const pending = readPending();
+    return pending?.action === 'review' && String(pending.business.id) === id;
+  });
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
   const [lightboxSrc, setLightboxSrc] = useState(null);
 
-  useEffect(() => {
-    setLoading(true);
-    loadBusiness();
-    photosAPI.getByBusiness(id).then(r => setPhotos(r.data.photos || [])).catch(() => {});
-    // Record visit — fire and forget, ignore errors
-    analyticsAPI.recordEvent(id, 'visit').catch(() => {});
-  }, [id]);
-
-  const loadBusiness = async () => {
+  const loadBusiness = useCallback(async () => {
     try {
       const response = await businessAPI.getById(id);
       setBusiness(response.data.business);
@@ -52,224 +43,203 @@ const BusinessDetail = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
-  const handleFavorite = async () => {
-    if (!isAuthenticated) {
-      navigate('/login');
-      return;
-    }
-    try {
-      if (isFavorite) {
-        await favoriteAPI.remove(id);
-        setIsFavorite(false);
-        showToast('Removed from favorites');
-      } else {
-        await favoriteAPI.add(id);
-        setIsFavorite(true);
-        showToast('Added to favorites');
-      }
-    } catch (error) {
-      showToast('Could not update favorites', 'error');
-    }
+  // The page remounts for each business (see the route key in App), so this runs once per visit.
+  useEffect(() => {
+    loadBusiness();
+    photosAPI.getByBusiness(id).then((r) => setPhotos(r.data.photos || [])).catch(() => {});
+    analyticsAPI.recordEvent(id, 'visit').catch(() => {});
+  }, [id, loadBusiness]);
+
+  useEffect(() => {
+    if (isAuthenticated && reviewOpen) clearPending();
+  }, [isAuthenticated, reviewOpen]);
+
+  const goBack = () => {
+    if (location.key === 'default') navigate('/search');
+    else navigate(-1);
   };
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
-    if (!isAuthenticated) {
-      navigate('/login');
-      return;
-    }
     setSubmittingReview(true);
     try {
       await reviewAPI.create({ business_id: id, rating, comment });
       setComment('');
       setRating(5);
+      setReviewOpen(false);
       loadBusiness();
-      showToast('Review submitted!');
+      showToast('Review posted');
     } catch (error) {
-      showToast(error.response?.data?.error || 'Error submitting review', 'error');
+      showToast(error.response?.data?.error || 'Could not post your review', 'error');
     } finally {
       setSubmittingReview(false);
     }
   };
 
   if (loading) {
-    return (
-      <div className="business-detail">
-        <div className="detail-container">
-          <SkeletonCard variant="detail" />
-        </div>
-      </div>
-    );
+    return <div className="page"><SkeletonCard variant="detail" /></div>;
   }
 
   if (!business) {
     return (
-      <div className="business-detail">
-        <div className="error">
-          <h2>Business not found</h2>
-          <button onClick={() => navigate('/')}>Go Home</button>
+      <div className="page">
+        <div className="empty-state">
+          <h2>We couldn&apos;t find that business</h2>
+          <p>It may have been removed.</p>
+          <button className="btn btn--gold" onClick={() => navigate('/search')}>Explore businesses</button>
         </div>
       </div>
     );
   }
 
-  let hours = {};
-  try {
-    if (business.hours) {
-      hours = typeof business.hours === 'string' ? JSON.parse(business.hours) : business.hours;
-    }
-  } catch (error) {
-    hours = {};
-  }
+  const { Icon } = categoryStyle(business.category);
+  const photo = ownPhoto(business);
+  const website = websiteUrl(business);
+  const hours = weeklyHours(business.hours);
+  const tags = tagsOf(business);
+  const reviews = business.reviews || [];
+  const showReviewForm = isAuthenticated && reviewOpen;
+
+  const actions = [
+    business.phone && { label: 'Call', Icon: Phone, href: `tel:${business.phone.replace(/[^\d+]/g, '')}` },
+    { label: 'Directions', Icon: Navigation, href: directionsUrl(business), newTab: true },
+    website && {
+      label: 'Website',
+      Icon: Globe,
+      href: website,
+      newTab: true,
+      onClick: () => analyticsAPI.recordEvent(id, 'website_click').catch(() => {}),
+    },
+  ].filter(Boolean);
 
   return (
-    <div className="business-detail">
-      <div className="detail-container">
-        <div className="detail-header">
-          <img
-            src={business.image_url || 'https://via.placeholder.com/800x400'}
-            alt={business.name}
-            className="detail-image"
-          />
-          <div className="header-overlay">
-            <h1>{business.name}</h1>
-            <span className="detail-category">{business.category}</span>
+    <div className="detail">
+      <section className="beam">
+        <div className="detail-head">
+          <div className="detail-top">
+            <button className="detail-pill" onClick={goBack}>
+              <ArrowLeft size={18} aria-hidden="true" /> Back
+            </button>
+            <SaveButton business={business} className="detail-pill detail-pill--save" showLabel />
           </div>
-        </div>
-
-        <div className="detail-content">
-          <div className="detail-main">
-            <div className="detail-actions">
-              <button onClick={handleFavorite} className="favorite-button">
-                <Heart size={16} fill={isFavorite ? 'currentColor' : 'none'} />
-                {isFavorite ? 'Saved' : 'Save'}
-              </button>
+          <div className="detail-title">
+            <div>
+              <Icon size={44} strokeWidth={1.75} className="detail-icon" aria-hidden="true" />
+              <h1>{business.name}</h1>
+              <p>{business.category}</p>
               {business.average_rating && (
-                <div className="rating-display">
-                  <Star size={15} fill="currentColor" />
-                  {business.average_rating} ({business.reviews?.length} reviews)
-                </div>
+                <p className="detail-rating">
+                  <Star size={16} fill="currentColor" aria-hidden="true" />
+                  {business.average_rating} ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})
+                </p>
               )}
             </div>
+            {photo && (
+              <img
+                src={photo}
+                alt={business.name}
+                className="detail-photo"
+                onError={(e) => { e.currentTarget.hidden = true; }}
+              />
+            )}
+          </div>
+        </div>
+      </section>
 
-            <section className="info-section">
+      <div className="page">
+        <div className="detail-actions">
+          {actions.map((action, index) => (
+            <a
+              key={action.label}
+              href={action.href}
+              onClick={action.onClick}
+              className={`detail-action ${index === 0 ? 'detail-action--main' : ''}`}
+              {...(action.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <action.Icon size={22} aria-hidden="true" />
+              {action.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="detail-columns">
+          <div className="detail-column">
+            <section>
               <h2>About</h2>
-              <p>{business.description}</p>
+              <p className="detail-about">{business.description}</p>
+              {tags.length > 0 && (
+                <ul className="detail-tags">
+                  {tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              )}
             </section>
 
             {photos.length > 0 && (
-              <section className="info-section">
+              <section>
                 <h2>Photos</h2>
-                <div className="detail-photos-grid">
-                  {photos.map(photo => (
-                    <div key={photo.id} className="detail-photo-item" onClick={() => setLightboxSrc(photo.image_url)}>
-                      <img src={photo.image_url} alt={photo.caption || 'Business photo'} />
-                      {photo.caption && <p className="detail-photo-caption">{photo.caption}</p>}
-                    </div>
+                <div className="detail-photos">
+                  {photos.map((item) => (
+                    <button key={item.id} onClick={() => setLightboxSrc(item.image_url)}>
+                      <img src={item.image_url} alt={item.caption || `${business.name} photo`} />
+                      {item.caption && <span>{item.caption}</span>}
+                    </button>
                   ))}
                 </div>
               </section>
             )}
 
-            {lightboxSrc && (
-              <div className="detail-lightbox" onClick={() => setLightboxSrc(null)}>
-                <img src={lightboxSrc} alt="Full size" />
-                <button className="detail-lightbox-close" onClick={() => setLightboxSrc(null)}>✕</button>
-              </div>
-            )}
-
-            {business.community_tags && business.community_tags.length > 0 && (
-              <section className="info-section">
-                <h2>Community Tags</h2>
-                <div className="detail-tags">
-                  {business.community_tags.map((tag, idx) => (
-                    <span key={idx} className="detail-tag">{tag}</span>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            <section className="info-section">
-              <h2>Contact Information</h2>
-              <p><MapPin size={14} /> {business.address}</p>
-              <p>{business.city}, {business.state} {business.zip_code}</p>
-              {business.phone && <p><Phone size={14} /> {business.phone}</p>}
-              {business.email && <p><Mail size={14} /> {business.email}</p>}
-              {business.website && (
-                <p>
-                  <Globe size={14} />
-                  <a
-                    href={business.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => analyticsAPI.recordEvent(id, 'website_click').catch(() => {})}
-                  >Visit Website</a>
-                </p>
+            <section>
+              <h2>Reviews{reviews.length > 0 && ` (${reviews.length})`}</h2>
+              {reviews.length === 0 && !showReviewForm && (
+                <p className="detail-note">No reviews yet. Yours would be the first.</p>
               )}
-            </section>
 
-            {Object.keys(hours).length > 0 && (
-              <section className="info-section">
-                <h2>Hours</h2>
-                {Object.entries(hours)
-                  .sort(([a], [b]) => {
-                    const ai = DAY_ORDER.indexOf(a);
-                    const bi = DAY_ORDER.indexOf(b);
-                    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-                  })
-                  .map(([day, time]) => (
-                    <p key={day}><strong>{day}:</strong> {formatHoursTime(time)}</p>
-                  ))}
-              </section>
-            )}
-
-            {business.latitude && business.longitude && (
-              <section className="info-section">
-                <h2>Location</h2>
-                <Map businesses={[business]} center={[business.latitude, business.longitude]} zoom={15} />
-              </section>
-            )}
-
-            <section className="reviews-section">
-              <h2>Reviews ({business.reviews?.length || 0})</h2>
-
-              {isAuthenticated && (
+              {showReviewForm ? (
                 <form onSubmit={handleSubmitReview} className="review-form">
-                  <h3>Write a Review</h3>
-                  <div className="form-group">
-                    <label>Rating:</label>
-                    <select value={rating} onChange={(e) => setRating(Number(e.target.value))} required>
-                      <option value={5}>★★★★★ (5)</option>
-                      <option value={4}>★★★★ (4)</option>
-                      <option value={3}>★★★ (3)</option>
-                      <option value={2}>★★ (2)</option>
-                      <option value={1}>★ (1)</option>
+                  <label>
+                    Rating
+                    <select value={rating} onChange={(e) => setRating(Number(e.target.value))}>
+                      {[5, 4, 3, 2, 1].map((n) => (
+                        <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>
+                      ))}
                     </select>
-                  </div>
-                  <div className="form-group">
-                    <label>Comment:</label>
+                  </label>
+                  <label>
+                    Comment
                     <textarea
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
-                      placeholder="Share your experience..."
+                      placeholder="What was it like?"
                       rows={4}
                     />
+                  </label>
+                  <div className="review-form-actions">
+                    <button type="submit" className="btn btn--gold" disabled={submittingReview}>
+                      {submittingReview ? 'Posting…' : 'Post review'}
+                    </button>
+                    <button type="button" className="btn btn--plain" onClick={() => setReviewOpen(false)}>
+                      Cancel
+                    </button>
                   </div>
-                  <button type="submit" disabled={submittingReview}>
-                    {submittingReview ? 'Submitting…' : 'Submit Review'}
-                  </button>
                 </form>
+              ) : (
+                <button
+                  className="btn btn--gold-outline"
+                  onClick={() => (isAuthenticated ? setReviewOpen(true) : askToSignIn('review', business))}
+                >
+                  Write a review
+                </button>
               )}
 
-              <div className="reviews-list">
-                {business.reviews && business.reviews.length > 0 ? (
-                  business.reviews.map((review) => (
-                    <div key={review.id} className="review-item">
-                      <div className="review-header">
+              {reviews.length > 0 && (
+                <ul className="review-list">
+                  {reviews.map((review) => (
+                    <li key={review.id}>
+                      <div className="review-head">
                         <strong>{review.user_name}</strong>
-                        <span className="review-rating">
+                        <span className="review-stars" role="img" aria-label={`${review.rating} out of 5 stars`}>
                           {'★'.repeat(review.rating)}
                         </span>
                       </div>
@@ -277,20 +247,63 @@ const BusinessDetail = () => {
                       <small>{new Date(review.created_at).toLocaleDateString()}</small>
                       {review.owner_reply && (
                         <div className="owner-reply">
-                          <span className="owner-reply-label">Business Response</span>
+                          <strong>Reply from the business</strong>
                           <p>{review.owner_reply}</p>
                         </div>
                       )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+
+          <div className="detail-column">
+            <section>
+              <h2>Hours</h2>
+              {hours.length > 0 ? (
+                <dl className="hours">
+                  {hours.map((row) => (
+                    <div key={row.label} className={row.isToday ? 'hours-today' : undefined}>
+                      <dt>{row.label}{row.isToday && ' (today)'}</dt>
+                      <dd>{row.time}</dd>
                     </div>
-                  ))
-                ) : (
-                  <p className="no-reviews">No reviews yet. Be the first to review!</p>
-                )}
-              </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="detail-note">Hours aren&apos;t listed yet. Check with them before you go.</p>
+              )}
+            </section>
+
+            <section>
+              <h2>Where to find them</h2>
+              <address>
+                {business.address}<br />
+                {cityLine(business)}
+                {business.phone && <><br />{business.phone}</>}
+                {business.email && <><br /><a href={`mailto:${business.email}`}>{business.email}</a></>}
+              </address>
+              {business.latitude && business.longitude && (
+                <div className="detail-map">
+                  <Map
+                    businesses={[business]}
+                    selectedId={business.id}
+                    center={[business.latitude, business.longitude]}
+                    zoom={15}
+                  />
+                </div>
+              )}
             </section>
           </div>
         </div>
       </div>
+
+      {lightboxSrc && (
+        <div className="lightbox" onClick={() => setLightboxSrc(null)}>
+          <img src={lightboxSrc} alt="" />
+          <button className="btn btn--gold" onClick={() => setLightboxSrc(null)}>Close</button>
+        </div>
+      )}
     </div>
   );
 };

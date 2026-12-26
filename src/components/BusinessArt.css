@@ -1,0 +1,29 @@
+.art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--purple-deep);
+  color: var(--gold);
+}
+
+.art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--purple-bright);
+  clip-path: polygon(44% 100%, 4% 0, 96% 0, 56% 100%);
+}
+
+.art svg {
+  position: relative;
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

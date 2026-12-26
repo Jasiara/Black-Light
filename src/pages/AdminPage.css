@@ -10,7 +10,7 @@
 
 .admin-header h1 {
   font-size: 2.5rem;
-  color: #f1d505;
+  color: var(--gold);
   margin: 0;
 }
 
@@ -18,11 +18,11 @@
   display: flex;
   gap: 1rem;
   margin-bottom: 2rem;
-  border-bottom: 2px solid #e0e0e0;
+  border-bottom: 2px solid var(--line);
 }
 
 .admin-tabs button {
-  color: #ffe600;
+  color: var(--gold);
   padding: 1rem 2rem;
   border: none;
   background: none;
@@ -33,18 +33,18 @@
 }
 
 .admin-tabs button:hover {
-  background-color: #7300ff;
+  background-color: var(--purple);
 }
 
 .admin-tabs button.active {
   border-bottom-color: ;
-  color: #ffe600;
-  background-color: #7300ff;
+  color: var(--gold);
+  background-color: var(--purple);
   font-weight: bold;
 }
 
 .admin-content {
-  background: white;
+  background: var(--card);
   border-radius: 8px;
   padding: 2rem;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -54,7 +54,7 @@
   text-align: center;
   padding: 3rem;
   font-size: 1.2rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 /* Businesses List */
@@ -69,12 +69,12 @@
 
 .businesses-list-header h2 {
   margin: 0;
-  color: #333;
+  color: var(--text);
 }
 
 .admin-search {
   padding: 0.6rem 1rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
   font-size: 0.95rem;
   width: 280px;
@@ -83,22 +83,22 @@
 }
 
 .admin-search:focus {
-  border-color: #7300ff;
+  border-color: var(--violet);
 }
 
 .businesses-list h2,
 .users-list h2,
 .reviews-list h2 {
   margin-bottom: 1.5rem;
-  color: #333;
+  color: var(--text);
 }
 
 .admin-card {
-  border: 1px solid #ddd;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1rem;
-  background: #f9f9f9;
+  background: var(--card-raised);
 }
 
 .card-header {
@@ -110,19 +110,19 @@
 
 .card-header h3 {
   margin: 0;
-  color: #333;
+  color: var(--text);
 }
 
 .category-badge {
-  background: #7300ff;
-  color: white;
+  background: var(--purple);
+  color: var(--text);
   padding: 0.25rem 0.75rem;
   border-radius: 4px;
   font-size: 0.9rem;
 }
 
 .address {
-  color: #3e3d3d;
+  color: var(--text);
   font-style: italic;
 }
 
@@ -136,6 +136,7 @@
 .delete-btn,
 .save-btn,
 .cancel-btn {
+  min-height: 44px;
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 4px;
@@ -145,23 +146,23 @@
 }
 
 .edit-btn {
-  background-color: #2196F3;
-  color: white;
+  background-color: var(--purple);
+  color: var(--text);
 }
 
 .delete-btn {
-  background-color: #f44336;
-  color: white;
+  background-color: #b42323;
+  color: var(--text);
 }
 
 .save-btn {
-  background-color: #1ab720;
-  color: white;
+  background-color: #1f7a3d;
+  color: var(--text);
 }
 
 .cancel-btn {
-  background-color: #d91616;
-  color: white;
+  background-color: #b42323;
+  color: var(--text);
 }
 
 .edit-btn:hover,
@@ -172,7 +173,7 @@
 }
 
 .delete-btn:disabled {
-  background-color: #ccc;
+  background-color: var(--card-raised);
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -187,7 +188,7 @@
 .edit-form input,
 .edit-form textarea {
   padding: 0.75rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   font-size: 1rem;
   font-family: inherit;
@@ -215,17 +216,17 @@
 .admin-table td {
   padding: 1rem;
   text-align: left;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--line);
 }
 
 .admin-table th {
-  background-color: #f5f5f5;
+  background-color: var(--card-raised);
   font-weight: bold;
-  color: #333;
+  color: var(--text);
 }
 
 .admin-table tr:hover {
-  background-color: #f9f9f9;
+  background-color: var(--card-raised);
 }
 
 .comment-cell {
