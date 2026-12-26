@@ -1,25 +1,9 @@
 import { useState } from 'react';
 import './SelectInterests.css';
+import { BUSINESS_CATEGORIES } from '../constants/categories';
 
 const SelectInterests = ({ onSubmit, loading = false }) => {
-  const AVAILABLE_INTERESTS = [
-    'Food & Restaurants',
-    'Technology',
-    'Fashion & Clothing',
-    'Health & Wellness',
-    'Beauty & Hair',
-    'Real Estate',
-    'Entertainment',
-    'Automotive',
-    'Professional Services',
-    'Retail',
-    'Arts & Culture',
-    'Education',
-    'Home & Garden',
-    'Sports & Fitness',
-    'Travel & Tourism',
-    'Music'
-  ];
+  const AVAILABLE_INTERESTS = BUSINESS_CATEGORIES;
 
   const [selectedInterests, setSelectedInterests] = useState([]);
 
