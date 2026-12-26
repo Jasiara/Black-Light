@@ -668,6 +668,13 @@ export const seedGreensboroBusinesses = async () => {
     }
 
     for (const business of businesses) {
+      // Skip businesses already in the database so restarts don't create duplicates
+      const existing = await pool.query(
+        'SELECT 1 FROM businesses WHERE name = $1 AND address = $2 LIMIT 1',
+        [business.name, business.address]
+      );
+      if (existing.rowCount > 0) continue;
+
       await pool.query(
         `INSERT INTO businesses (
           name, category, description, address, city, state, zip_code, phone, email, website, hours, latitude, longitude, image_url, community_tags
