@@ -5,13 +5,9 @@ import { useAuth } from '../context/AuthContext';
 import BusinessDetailsForm from '../components/BusinessDetailsForm';
 import HoursEditor from '../components/HoursEditor';
 import './BusinessDashboard.css';
+import { BUSINESS_CATEGORIES } from '../constants/categories';
 
-const CATEGORIES = [
-  'Food & Restaurants','Technology','Fashion & Clothing','Health & Wellness',
-  'Beauty & Hair','Real Estate','Entertainment','Automotive',
-  'Professional Services','Retail','Arts & Culture','Education',
-  'Home & Garden','Sports & Fitness','Travel & Tourism','Music',
-];
+const CATEGORIES = BUSINESS_CATEGORIES;
 
 const COMMUNITY_TAG_OPTIONS = [
   'Women-Owned','Family-Owned','Vegan-Friendly','Kid-Friendly','LGBTQ-Owned','New Business',

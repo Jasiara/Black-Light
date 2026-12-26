@@ -1,4 +1,5 @@
 import pool from '../config/db.js';
+import { isValidCategory } from '../constants/categories.js';
 
 export const createTables = async () => {
   try {
@@ -132,7 +133,7 @@ export const seedDatabase = async () => {
   },
   {
     name: "Cure Waterless Nail Spa",
-    category: "Health & Beauty",
+    category: "Beauty & Hair",
     description: "Eco-friendly nail salon offering waterless manicures and pedicures",
     address: "304 State St",
     city: "Greensboro",
@@ -366,6 +367,11 @@ export const seedDatabase = async () => {
         community_tags: JSON.stringify(['Kid-Friendly', 'Family-Owned'])
       }
     ];
+
+    const badCategory = sampleBusinesses.find(b => !isValidCategory(b.category));
+    if (badCategory) {
+      throw new Error(`Seed business "${badCategory.name}" has unknown category "${badCategory.category}"`);
+    }
 
     for (const business of sampleBusinesses) {
       await pool.query(
