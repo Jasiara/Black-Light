@@ -498,7 +498,8 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon": "Closed", "Tue-Sat": "12pm-5pm", "Sun": "Closed"}),
     latitude: 36.073432,
     longitude: -79.788936,
-    image_url: "https://images.unsplash.com/photo-1579783902614-e3fb5141b0cb?w=400&h=300&fit=crop",
+    // The Greensboro Cultural Center, which houses the gallery. Public domain (CC0) photo by Mx. Granger, Wikimedia Commons.
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Greensboro_Cultural_Center_-_2018-04-03.jpg/1280px-Greensboro_Cultural_Center_-_2018-04-03.jpg",
     community_tags: JSON.stringify(["Art Gallery", "Nonprofit"])
   },
   {
@@ -583,7 +584,8 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon-Sat": "10am-6pm", "Sun": "Closed"}),
     latitude: 36.071856,
     longitude: -79.790409,
-    image_url: "https://images.unsplash.com/photo-1569307211693-3acdc6a0797f?w=400&h=300&fit=crop",
+    // Public domain (CC0) photo by Mx. Granger, Wikimedia Commons.
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/International_Civil_Rights_Center_and_Museum.jpg/1280px-International_Civil_Rights_Center_and_Museum.jpg",
     community_tags: JSON.stringify(["Museum", "History", "Civil Rights"])
   }
 ];
