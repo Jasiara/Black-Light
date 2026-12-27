@@ -7,6 +7,9 @@ import { GREENSBORO_BUSINESSES } from './seed_greensboro_businesses.js';
 // This fills those fields in, but only where the database value is still
 // empty and the row has no owner, so owner and admin edits are never overwritten.
 //
+// Generic Unsplash pictures count as empty: a real cover photo added to a seed
+// list replaces them, but never a photo that someone has already set.
+//
 // Safe to run on every boot: once a field is filled, COALESCE leaves it alone.
 
 // Seed websites that turned out to be bad. Removed only if still unchanged.
@@ -44,6 +47,19 @@ export const backfillSeedDetails = async () => {
       );
       filled += res.rowCount;
     }
+
+    let photos = 0;
+    for (const b of [...SEED_BUSINESSES, ...GREENSBORO_BUSINESSES]) {
+      if (!b.image_url || b.image_url.includes('images.unsplash.com')) continue;
+      const res = await pool.query(
+        `UPDATE businesses SET image_url = $3, updated_at = CURRENT_TIMESTAMP
+         WHERE name = $1 AND address = $2 AND business_owner_id IS NULL
+           AND (image_url IS NULL OR image_url = '' OR image_url LIKE '%images.unsplash.com%')`,
+        [b.name, b.address, b.image_url]
+      );
+      photos += res.rowCount;
+    }
+    if (photos) console.log(`✓ Added cover photos to ${photos} seeded businesses`);
 
     if (filled) console.log(`✓ Filled in missing details for ${filled} seeded businesses`);
   } catch (error) {
