@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Globe, Navigation, Phone, Star } from 'lucide-react';
+import { ArrowLeft, Globe, MapPin, Navigation, Phone, Star } from 'lucide-react';
 import { analyticsAPI, businessAPI, photosAPI, reviewAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
+import { useNearMe } from '../context/NearMeContext';
 import { useToast } from '../context/ToastContext';
 import { categoryStyle } from '../constants/categoryStyle';
 import { directionsUrl, ownPhoto, phoneUrl, tagsOf, websiteUrl } from '../utils/business';
+import { distanceText } from '../utils/distance';
 import { weeklyHours } from '../utils/hours';
 import { clearPending, readPending } from '../utils/pendingAction';
 import AddressLink from '../components/AddressLink';
@@ -22,6 +24,7 @@ const BusinessDetail = () => {
   const { isAuthenticated } = useAuth();
   const { askToSignIn } = useFavorites();
   const { showToast } = useToast();
+  const { position } = useNearMe();
   const [business, setBusiness] = useState(null);
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -99,6 +102,7 @@ const BusinessDetail = () => {
   const photo = ownPhoto(business);
   const phone = phoneUrl(business);
   const website = websiteUrl(business);
+  const distance = distanceText(position, business);
   const hours = weeklyHours(business.hours);
   const tags = tagsOf(business);
   const reviews = business.reviews || [];
@@ -131,6 +135,11 @@ const BusinessDetail = () => {
               <Icon size={44} strokeWidth={1.75} className="detail-icon" aria-hidden="true" />
               <h1>{business.name}</h1>
               <p>{business.category}</p>
+              {distance && (
+                <p className="detail-distance">
+                  <MapPin size={16} aria-hidden="true" /> {distance}
+                </p>
+              )}
               {business.average_rating && (
                 <p className="detail-rating">
                   <Star size={16} fill="currentColor" aria-hidden="true" />

@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { List, Map as MapIcon, Search as SearchIcon } from 'lucide-react';
+import { List, LocateFixed, Map as MapIcon, Search as SearchIcon } from 'lucide-react';
 import { useBusinesses } from '../hooks/useBusinesses';
 import { categoryStyle } from '../constants/categoryStyle';
 import { BUSINESS_CATEGORIES } from '../constants/categories';
+import { useNearMe } from '../context/NearMeContext';
 import { byName, matchesSearch } from '../utils/business';
+import { byDistanceFrom, isRough } from '../utils/distance';
 import { BusinessRow } from '../components/BusinessCard';
 import BusinessMap from '../components/Map';
 import SkeletonCard from '../components/SkeletonCard';
@@ -14,6 +16,7 @@ const Search = () => {
   const { businesses, loading, failed, reload } = useBusinesses();
   // Kept in the address so Back and shared links bring back the same results
   const [searchParams, setSearchParams] = useSearchParams();
+  const { isOn: nearMeOn, position, problem, toggle: toggleNearMe } = useNearMe();
   const [selectedId, setSelectedId] = useState(null);
 
   // The box keeps its own copy because the address updates a moment behind the typing
@@ -46,8 +49,9 @@ const Search = () => {
   const results = useMemo(
     () => businesses
       .filter((b) => (!category || b.category === category) && matchesSearch(b, query))
-      .sort(byName),
-    [businesses, category, query]
+      .sort(byName)
+      .sort(position ? byDistanceFrom(position) : () => 0),
+    [businesses, category, query, position]
   );
 
   const selected = results.find((b) => b.id === selectedId);
@@ -86,7 +90,9 @@ const Search = () => {
       </div>
 
       <div className="explore-bar">
-        <p aria-live="polite">{loading ? 'Loading…' : failed ? '' : countText}</p>
+        <button type="button" className="near-me" aria-pressed={nearMeOn} onClick={toggleNearMe}>
+          <LocateFixed size={18} aria-hidden="true" /> Near me
+        </button>
         <div className="view-switch" role="group" aria-label="View">
           <button type="button" aria-pressed={!showMap} onClick={() => setParam('view', '')}>
             <List size={18} aria-hidden="true" /> List
@@ -95,6 +101,18 @@ const Search = () => {
             <MapIcon size={18} aria-hidden="true" /> Map
           </button>
         </div>
+      </div>
+
+      <div className="explore-status" aria-live="polite">
+        <p className="explore-count">
+          {loading ? 'Loading…' : failed ? '' : countText}
+          {!loading && !failed && position && results.length > 1 && ', closest first'}
+        </p>
+        {nearMeOn && !position && <p>Finding where you are…</p>}
+        {position && isRough(position) && (
+          <p>Your device is sharing a rough area, so distances are estimates.</p>
+        )}
+        {problem && <p>{problem}</p>}
       </div>
 
       {failed && (
@@ -119,7 +137,7 @@ const Search = () => {
 
       {results.length > 0 && showMap && (
         <>
-          <BusinessMap businesses={results} selectedId={selectedId} onSelect={setSelectedId} />
+          <BusinessMap businesses={results} selectedId={selectedId} onSelect={setSelectedId} you={position} />
           {selected
             ? <div className="map-pick"><BusinessRow business={selected} /></div>
             : <p className="map-hint">Tap a pin to see the business.</p>}

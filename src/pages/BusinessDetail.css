@@ -55,6 +55,7 @@
   font-weight: 600;
 }
 
+.detail-title .detail-distance,
 .detail-title .detail-rating {
   display: flex;
   align-items: center;

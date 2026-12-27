@@ -127,6 +127,19 @@
   font-size: 0.875rem;
 }
 
+.biz-distance {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.biz-distance svg {
+  flex-shrink: 0;
+  color: var(--lilac);
+}
+
 @media (min-width: 760px) {
   .biz-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
