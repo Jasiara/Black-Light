@@ -9,6 +9,10 @@
   color: var(--text);
 }
 
+.sheet:focus {
+  outline: none;
+}
+
 .sheet::backdrop {
   background: rgba(11, 8, 18, 0.78);
 }
