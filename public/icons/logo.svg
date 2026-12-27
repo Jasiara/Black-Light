@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Black Light</title>
+  <rect width="512" height="512" fill="#0b0812"/>
+  <g transform="translate(-8 0)" fill="none" stroke-width="72">
+    <path d="M222 148H286A52 52 0 0 1 286 252H222M286 252H298A56 56 0 0 1 298 364" stroke="#a67bff"/>
+    <path d="M174 112V364H286" stroke="#ffc83d"/>
+  </g>
+</svg>
