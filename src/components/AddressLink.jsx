@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MapPin, Navigation } from 'lucide-react';
 import { appleMapsUrl, cityLine, googleMapsUrl } from '../utils/business';
 import Sheet from './Sheet';
 import './AddressLink.css';
@@ -17,10 +18,18 @@ const AddressLink = ({ business }) => {
         {cityLine(business)}
       </button>
       {open && (
-        <Sheet title="Open this address in" onClose={() => setOpen(false)}>
+        <Sheet title="Open this address in" className="map-sheet" onClose={() => setOpen(false)}>
           <p>{business.address}, {cityLine(business)}</p>
-          <a className="btn btn--gold" href={googleMapsUrl(business)} {...linkProps}>Google Maps</a>
-          <a className="btn btn--gold" href={appleMapsUrl(business)} {...linkProps}>Apple Maps</a>
+          <div className="map-tiles">
+            <a href={googleMapsUrl(business)} {...linkProps}>
+              <MapPin size={34} aria-hidden="true" />
+              Google Maps
+            </a>
+            <a href={appleMapsUrl(business)} {...linkProps}>
+              <Navigation size={34} aria-hidden="true" />
+              Apple Maps
+            </a>
+          </div>
           <button type="button" className="btn btn--plain" onClick={() => setOpen(false)}>Cancel</button>
         </Sheet>
       )}

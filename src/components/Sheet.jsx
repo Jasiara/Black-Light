@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import './Sheet.css';
 
 // A small pop-up menu: slides in at the bottom on phones, centered on wide screens.
-const Sheet = ({ title, onClose, children }) => {
+const Sheet = ({ title, className = '', onClose, children }) => {
   const dialog = useRef(null);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const Sheet = ({ title, onClose, children }) => {
     <dialog
       ref={dialog}
       tabIndex={-1}
-      className="sheet"
+      className={`sheet ${className}`}
       aria-labelledby="sheet-title"
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && onClose()}
