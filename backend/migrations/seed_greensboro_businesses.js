@@ -56,7 +56,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon-Tue": "Closed", "Wed-Fri": "11am-7pm", "Sat": "12pm-7pm", "Sun": "Closed"}),
     latitude: 36.019959,
     longitude: -79.803698,
-    image_url: "https://images.unsplash.com/photo-1555939594-58d7cb561621?w=400&h=300&fit=crop",
+    image_url: "https://hickorytreebbq.com/wp-content/uploads/pit-master.jpg",
     community_tags: JSON.stringify(["BBQ"])
   },
   {
@@ -141,7 +141,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon": "Closed", "Tue-Thu": "3pm-9pm", "Fri-Sun": "12pm-10pm"}),
     latitude: 36.07269,
     longitude: -79.788989,
-    image_url: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop",
+    image_url: "https://images.squarespace-cdn.com/content/v1/5bd642eb94d71a95eac3dd96/2dd8d283-f27b-476a-be79-eff81f766484/STM+2026+2.jpg?format=1500w",
     community_tags: JSON.stringify(["Bakery", "Family-Owned", "Desserts"])
   },
   {
@@ -175,7 +175,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon": "Closed", "Tue-Wed": "11am-4pm", "Thu": "11am-7pm", "Fri": "11am-8pm", "Sat": "12pm-8pm", "Sun": "12pm-4pm"}),
     latitude: 36.086051,
     longitude: -79.830431,
-    image_url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+    image_url: "https://bensboyzfood.com/manus-storage/2021__09__CJL07581_10406223.jpg",
     community_tags: JSON.stringify(["Soul Food"])
   },
   {
@@ -192,7 +192,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon": "11am-8pm", "Tue-Wed": "9:25am-10:15pm", "Thu": "11am-8pm", "Fri-Sat": "11am-9pm", "Sun": "9:25am-10:15pm"}),
     latitude: 36.041298,
     longitude: -79.800877,
-    image_url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+    image_url: "https://images.squarespace-cdn.com/content/v1/670d5436d94bb55801461faa/1728926776433-40YR3ICIDS5ONTKTNK8I/wangs.jpg?format=1500w",
     community_tags: JSON.stringify(["Soul Food"])
   },
   {
@@ -226,7 +226,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon": "Closed", "Tue-Wed": "11am-8pm", "Thu-Sat": "11am-9pm", "Sun": "Closed"}),
     latitude: 36.054816,
     longitude: -79.831679,
-    image_url: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop",
+    image_url: "https://static.wixstatic.com/media/7b8ac0_025be96bb6c74260a99153b73d876ceb~mv2.jpg/v1/fill/w_800,h_600,al_c/a.jpg",
     community_tags: JSON.stringify(["Caribbean"])
   },
   {
@@ -260,7 +260,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon-Thu": "Closed", "Fri-Sun": "8am-2pm"}),
     latitude: 36.066247,
     longitude: -79.787623,
-    image_url: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400",
+    image_url: "https://images.squarespace-cdn.com/content/v1/558056ffe4b014e817c435dd/1440425029540-NGSZUGX84RNP6M8HZMK8/hot+tea.jpg?format=1500w",
     community_tags: JSON.stringify([])
   },
   {
@@ -396,7 +396,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon": "Closed", "Tue-Sat": "11:30am-7pm", "Sun": "12pm-6pm"}),
     latitude: 36.06556,
     longitude: -79.788028,
-    image_url: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=300&fit=crop",
+    image_url: "https://i0.wp.com/luxefragrancebar.com/wp-content/uploads/2022/11/luxe-skin-food3.jpg?w=1000&ssl=1",
     community_tags: JSON.stringify(["Skincare"])
   },
   {
@@ -413,7 +413,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: null,
     latitude: 36.072074,
     longitude: -79.784543,
-    image_url: "https://images.unsplash.com/photo-1600857062241-98e5dba7214d?w=400&h=300&fit=crop",
+    image_url: "https://blackbeltsoapco.com/cdn/shop/files/black_belt_promo_2022-2_2048x.jpg?v=1734819600",
     community_tags: JSON.stringify(["Skincare", "Artisan"])
   },
   {
@@ -430,7 +430,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon-Thu": "12pm-7pm", "Fri-Sat": "12pm-8pm", "Sun": "12pm-6pm"}),
     latitude: 36.070168,
     longitude: -79.790528,
-    image_url: "https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&h=300&fit=crop",
+    image_url: "https://hypeclinic.com/cdn/shop/files/IMG-0366.jpg?v=1684799445&width=1500",
     community_tags: JSON.stringify(["Streetwear", "Sneakers"])
   },
   {
@@ -447,7 +447,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon-Thu": "12:30pm-7pm", "Fri": "12:30pm-8pm", "Sat": "12pm-8pm", "Sun": "Closed"}),
     latitude: 36.066668,
     longitude: -79.790808,
-    image_url: "https://images.unsplash.com/photo-1541272537190-0ace89b0da6b?w=400&h=300&fit=crop",
+    image_url: "https://assets.bigcartel.com/theme_images/36562762/8229F727-EF01-4FD0-A88B-2AF570CEE2C4.jpeg?auto=format&fit=max&w=1400",
     community_tags: JSON.stringify(["Vintage", "Downtown"])
   },
   {
@@ -481,7 +481,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon-Fri": "11am-7pm", "Sat": "12pm-9pm", "Sun": "Closed"}),
     latitude: 36.066231,
     longitude: -79.787614,
-    image_url: "https://images.unsplash.com/photo-1541272537190-0ace89b0da6b?w=400&h=300&fit=crop",
+    image_url: "https://img77.uenicdn.com/image/upload/v1738539580/business/62250437-d27a-4509-ae9c-39bc9eae9507.jpg",
     community_tags: JSON.stringify(["Boutique"])
   },
   {
@@ -516,7 +516,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Mon-Sat": "9am-11pm", "Sun": "Closed"}),
     latitude: 36.071225,
     longitude: -79.785293,
-    image_url: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=300&fit=crop",
+    image_url: "https://static.wixstatic.com/media/98fcf7_214887e2601a49098d1b6fe0775cfb24~mv2_d_5184_3456_s_4_2.jpg/v1/fill/w_1200,h_800,al_c/a.jpg",
     community_tags: JSON.stringify(["Recording", "Music"])
   },
   {
@@ -533,7 +533,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Tue-Wed": "9am-6pm", "Sat-Sun": "Closed"}),
     latitude: 36.073746,
     longitude: -79.794527,
-    image_url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop",
+    image_url: "https://www.schlosserandpritchettlaw.com/wp-content/uploads/2020/05/Hero-Banner.jpg",
     community_tags: JSON.stringify(["Legal"])
   },
   {
@@ -567,7 +567,7 @@ export const GREENSBORO_BUSINESSES = [
     hours: JSON.stringify({"Wed-Fri": "5pm-9pm (dinner)", "Sat-Sun": "10am-3pm (brunch)", "Mon-Tue": "Closed"}),
     latitude: 36.066591,
     longitude: -79.783418,
-    image_url: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop",
+    image_url: "https://www.thehistoricmagnoliahouse.org/wp-content/uploads/2022/01/Historic-Magnolia-House-Inn-Exterior.jpg",
     community_tags: JSON.stringify(["Historic", "Restaurant", "Green Book"])
   },
   {

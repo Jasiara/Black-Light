@@ -195,7 +195,7 @@ export const SEED_BUSINESSES = [
     hours: JSON.stringify({"Tue, Thu-Sat": "By appointment", "Mon, Wed": "Closed"}),
     latitude: 36.065891,
     longitude: -79.788595,
-    image_url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400",
+    image_url: "https://static.wixstatic.com/media/5920db_5f1556d4d919477f96f9c24e548da8c3~mv2.png/v1/fill/w_1200,h_800,al_r,q_85/cover.jpg",
     community_tags: JSON.stringify(["Women-Owned"])
   },
   {
@@ -229,7 +229,7 @@ export const SEED_BUSINESSES = [
     hours: JSON.stringify({"Mon-Fri": "Closed", "Sat-Sun": "10am-3pm"}),
     latitude: 36.071143,
     longitude: -79.790315,
-    image_url: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400",
+    image_url: "https://images.squarespace-cdn.com/content/v1/68e32577d71dde01522230ed/a1534111-d618-4dc1-b8da-4d43e4a6a185/IMG_1427.jpg?format=1500w",
     community_tags: JSON.stringify(["Kid-Friendly"])
   },
   {
@@ -263,7 +263,7 @@ export const SEED_BUSINESSES = [
     hours: JSON.stringify({"Mon-Fri": "8:30am-3pm", "Sat-Sun": "Closed"}),
     latitude: 36.073907,
     longitude: -79.790108,
-    image_url: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400",
+    image_url: "https://cloverstatic.com/online-assets/merchant-website/FQKMSSVZHZBW1/MH2VFATH8P2RC/welcome/image/welcome",
     community_tags: JSON.stringify([])
   },
   {
@@ -280,7 +280,7 @@ export const SEED_BUSINESSES = [
     hours: JSON.stringify({"Tue-Wed": "6am-7am, 5:30pm-7:45pm", "Sat": "9:30am-11:30am", "Sun": "11:30am-1:30pm"}),
     latitude: 36.074399,
     longitude: -79.792429,
-    image_url: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400",
+    image_url: "https://img1.wsimg.com/isteam/ip/5c7aad90-cfc1-4253-b0f9-410e85d03e2e/66-CHA00277.jpg/:/rs=w:1200,m",
     community_tags: JSON.stringify([])
   },
   {
@@ -331,7 +331,7 @@ export const SEED_BUSINESSES = [
     hours: JSON.stringify({"Mon-Fri": "10am-7pm", "Sat-Sun": "Closed"}),
     latitude: 36.070207,
     longitude: -79.791646,
-    image_url: "https://images.unsplash.com/photo-1579783902614-e3fb5141b0cb?w=400&h=300&fit=crop",
+    image_url: "https://img1.wsimg.com/isteam/ip/888ac931-b7d2-49de-a27e-6f7b6f1f61fb/58bb8db1-f022-44fb-bcf8-6c2ab91141e3.jpg/:/rs=w:1200,m",
     community_tags: JSON.stringify([])
   },
   {
@@ -348,7 +348,7 @@ export const SEED_BUSINESSES = [
     hours: JSON.stringify({"Mon-Tue": "10am-4pm", "Wed-Sat": "Closed", "Sun": "10am-4pm"}),
     latitude: 36.068312,
     longitude: -79.794362,
-    image_url: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop",
+    image_url: "https://progressingthroughtherapy.com/wp-content/uploads/2026/12/The-Clinicians-Table_-Serene-Teal-Gathering-1024x576.png",
     community_tags: JSON.stringify([])
   }
 ];
