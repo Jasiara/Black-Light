@@ -317,6 +317,15 @@ const Login = () => {
               )}
             </div>
 
+            {!isLogin && (
+              <p className="terms-notice">
+                By creating an account, you agree to our{' '}
+                <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>. Our{' '}
+                <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> explains how we
+                handle your information.
+              </p>
+            )}
+
             <button type="submit" className="btn btn--gold submit-button" disabled={loading}>
               {loading ? 'Please wait...' : isLogin ? 'Sign in' : isBusinessMode ? 'Create business account' : 'Create account'}
             </button>

@@ -1,4 +1,4 @@
-import './PrivacyPolicy.css';
+import './LegalPage.css';
 
 // Keep this page true to the app: when the app starts collecting something new
 // or using a new outside service, update the text and this date.
@@ -9,11 +9,11 @@ const Outside = ({ href, children }) => (
 );
 
 const PrivacyPolicy = () => (
-  <article className="page privacy">
+  <article className="page legal">
     <h1>Privacy Policy</h1>
-    <p className="privacy-date">Effective {EFFECTIVE_DATE}</p>
+    <p className="legal-date">Effective {EFFECTIVE_DATE}</p>
 
-    <section className="privacy-summary" aria-label="The short version">
+    <section className="legal-summary" aria-label="The short version">
       <h2>The short version</h2>
       <ul>
         <li>You can browse Black Light without an account.</li>
