@@ -176,7 +176,8 @@ const PrivacyPolicy = () => (
     <section>
       <h2>Contact us</h2>
       <p>
-        Questions or requests about your privacy? Call us at{' '}
+        Questions or requests about your privacy? Email{' '}
+        <a href="mailto:gttechrepair@gmail.com">gttechrepair@gmail.com</a> or call{' '}
         <a href="tel:+12526763956">(252) 676-3956</a>.
       </p>
     </section>

@@ -65,7 +65,7 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Contact Us</h4>
             <p className="contact-info">
-              <span>📧 info@blacklight.com</span>
+              <span>📧 gttechrepair@gmail.com</span>
             </p>
             <p className="contact-info">
               <span>📱 (252) 676-3956</span>
