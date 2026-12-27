@@ -17,10 +17,27 @@ export const websiteUrl = (business) => {
 export const cityLine = (business) =>
   `${business.city}, ${business.state} ${business.zip_code || ''}`.trim();
 
+// A tel: link hands the number to the phone, which shows its own call prompt.
+export const phoneUrl = (business) => {
+  const number = business.phone?.split(/[a-z]/i)[0].replace(/[^\d+]/g, '');
+  if (!number || number.length < 7) return null;
+  return `tel:${number.length === 10 ? '+1' : ''}${number}`;
+};
+
+const fullAddress = (business) => `${business.address}, ${cityLine(business)}`;
+const nameAndAddress = (business) =>
+  encodeURIComponent(`${business.name}, ${fullAddress(business)}`);
+
 export const directionsUrl = (business) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    `${business.name}, ${business.address}, ${cityLine(business)}`
-  )}`;
+  `https://www.google.com/maps/dir/?api=1&destination=${nameAndAddress(business)}`;
+
+export const googleMapsUrl = (business) =>
+  `https://www.google.com/maps/search/?api=1&query=${nameAndAddress(business)}`;
+
+// The older ?address= form, because the newer /place links need iOS 18.4.
+// With an address given, q is only the label on the pin.
+export const appleMapsUrl = (business) =>
+  `https://maps.apple.com/?address=${encodeURIComponent(fullAddress(business))}&q=${encodeURIComponent(business.name)}`;
 
 // Every word has to appear somewhere in the listing.
 export const matchesSearch = (business, query) => {
