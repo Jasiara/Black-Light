@@ -56,7 +56,7 @@ const Footer = () => {
             <ul>
               <li><Link to="/about">About Us</Link></li>
               <li><a href="#contact">Contact</a></li>
-              <li><a href="#privacy">Privacy Policy</a></li>
+              <li><Link to="/privacy">Privacy Policy</Link></li>
               <li><a href="#terms">Terms of Service</a></li>
             </ul>
           </div>
@@ -65,7 +65,7 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Contact Us</h4>
             <p className="contact-info">
-              <span>📧 info@blacklight.com</span>
+              <span>📧 gttechrepair@gmail.com</span>
             </p>
             <p className="contact-info">
               <span>📱 (252) 676-3956</span>

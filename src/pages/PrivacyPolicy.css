@@ -1,0 +1,59 @@
+.privacy {
+  max-width: 740px;
+  padding-top: 28px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+.privacy h1,
+.privacy h2,
+.privacy h3 {
+  color: var(--text);
+}
+
+.privacy-date {
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.privacy section {
+  margin-top: 32px;
+}
+
+.privacy h2 {
+  margin-bottom: 10px;
+}
+
+.privacy h3 {
+  margin: 18px 0 6px;
+  font-size: 1.1rem;
+}
+
+.privacy p + p,
+.privacy ul + p {
+  margin-top: 12px;
+}
+
+.privacy ul {
+  padding-left: 22px;
+}
+
+.privacy p + ul {
+  margin-top: 8px;
+}
+
+.privacy li + li {
+  margin-top: 6px;
+}
+
+.privacy li::marker {
+  color: var(--violet);
+}
+
+.privacy .privacy-summary {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--card);
+}
