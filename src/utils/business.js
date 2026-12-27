@@ -17,6 +17,13 @@ export const websiteUrl = (business) => {
 export const cityLine = (business) =>
   `${business.city}, ${business.state} ${business.zip_code || ''}`.trim();
 
+// A tel: link hands the number to the phone, which shows its own call prompt.
+export const phoneUrl = (business) => {
+  const number = business.phone?.split(/[a-z]/i)[0].replace(/[^\d+]/g, '');
+  if (!number || number.length < 7) return null;
+  return `tel:${number.length === 10 ? '+1' : ''}${number}`;
+};
+
 const fullAddress = (business) => `${business.address}, ${cityLine(business)}`;
 const nameAndAddress = (business) =>
   encodeURIComponent(`${business.name}, ${fullAddress(business)}`);

@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { useToast } from '../context/ToastContext';
 import { categoryStyle } from '../constants/categoryStyle';
-import { directionsUrl, ownPhoto, tagsOf, websiteUrl } from '../utils/business';
+import { directionsUrl, ownPhoto, phoneUrl, tagsOf, websiteUrl } from '../utils/business';
 import { weeklyHours } from '../utils/hours';
 import { clearPending, readPending } from '../utils/pendingAction';
 import AddressLink from '../components/AddressLink';
@@ -97,6 +97,7 @@ const BusinessDetail = () => {
 
   const { Icon } = categoryStyle(business.category);
   const photo = ownPhoto(business);
+  const phone = phoneUrl(business);
   const website = websiteUrl(business);
   const hours = weeklyHours(business.hours);
   const tags = tagsOf(business);
@@ -104,7 +105,7 @@ const BusinessDetail = () => {
   const showReviewForm = isAuthenticated && reviewOpen;
 
   const actions = [
-    business.phone && { label: 'Call', Icon: Phone, href: `tel:${business.phone.replace(/[^\d+]/g, '')}` },
+    phone && { label: 'Call', Icon: Phone, href: phone },
     { label: 'Directions', Icon: Navigation, href: directionsUrl(business), newTab: true },
     website && {
       label: 'Website',
@@ -280,7 +281,7 @@ const BusinessDetail = () => {
               <h2>Where to find them</h2>
               <address>
                 <AddressLink business={business} />
-                {business.phone && <><br />{business.phone}</>}
+                {business.phone && <><br />{phone ? <a href={phone}>{business.phone}</a> : business.phone}</>}
                 {business.email && <><br /><a href={`mailto:${business.email}`}>{business.email}</a></>}
               </address>
               {business.latitude && business.longitude && (
