@@ -55,7 +55,6 @@ const Footer = () => {
             <h4>Company</h4>
             <ul>
               <li><Link to="/about">About Us</Link></li>
-              <li><a href="#contact">Contact</a></li>
               <li><Link to="/privacy">Privacy Policy</Link></li>
               <li><a href="#terms">Terms of Service</a></li>
             </ul>
