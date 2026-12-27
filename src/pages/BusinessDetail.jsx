@@ -6,9 +6,10 @@ import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { useToast } from '../context/ToastContext';
 import { categoryStyle } from '../constants/categoryStyle';
-import { cityLine, directionsUrl, ownPhoto, tagsOf, websiteUrl } from '../utils/business';
+import { directionsUrl, ownPhoto, tagsOf, websiteUrl } from '../utils/business';
 import { weeklyHours } from '../utils/hours';
 import { clearPending, readPending } from '../utils/pendingAction';
+import AddressLink from '../components/AddressLink';
 import Map from '../components/Map';
 import SaveButton from '../components/SaveButton';
 import SkeletonCard from '../components/SkeletonCard';
@@ -278,8 +279,7 @@ const BusinessDetail = () => {
             <section>
               <h2>Where to find them</h2>
               <address>
-                {business.address}<br />
-                {cityLine(business)}
+                <AddressLink business={business} />
                 {business.phone && <><br />{business.phone}</>}
                 {business.email && <><br /><a href={`mailto:${business.email}`}>{business.email}</a></>}
               </address>
