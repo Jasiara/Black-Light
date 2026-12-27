@@ -71,23 +71,23 @@
   padding: 0 16px;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
-  background: var(--card);
+  background: var(--line);
+  /* Leaves the same gap around the inner block as the switch has */
+  box-shadow: inset 0 0 0 3px var(--card);
   color: var(--gold);
   font-size: 0.94rem;
   white-space: nowrap;
 }
 
-/* The inner shadow leaves the same gap around the purple as the switch has */
 .near-me[aria-pressed='true'] {
   border-color: var(--gold);
   background: var(--purple);
-  box-shadow: inset 0 0 0 3px var(--card);
   color: var(--text);
 }
 
 @media (hover: hover) {
   .near-me[aria-pressed='false']:hover {
-    background: var(--card-raised);
+    background: var(--line-strong);
   }
 }
 
