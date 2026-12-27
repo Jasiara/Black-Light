@@ -34,6 +34,15 @@
   font-size: 0.875rem;
 }
 
+.terms-notice {
+  margin-bottom: 14px;
+  color: var(--text-soft);
+}
+
+.terms-notice a {
+  text-decoration: underline;
+}
+
 .submit-button {
   width: 100%;
   min-height: 52px;
