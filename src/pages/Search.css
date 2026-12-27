@@ -58,10 +58,39 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 10px 0 16px;
+  margin-top: 10px;
 }
 
-.explore-bar p {
+.near-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  background: none;
+  color: var(--gold);
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+
+.near-me:hover {
+  background: var(--card-raised);
+}
+
+.near-me[aria-pressed='true'] {
+  background: var(--purple);
+  color: var(--text);
+}
+
+.explore-status {
+  margin: 14px 0;
+  color: var(--text-soft);
+}
+
+.explore-status .explore-count {
+  color: var(--text);
   font-size: 1.06rem;
   font-weight: 600;
 }

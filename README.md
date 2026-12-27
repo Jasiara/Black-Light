@@ -18,6 +18,7 @@ A full-stack web application that helps users discover and support Black-owned b
 ## Features
 
 - 🔍 Search and filter businesses by category and location
+- 📍 Near me: distances, closest first, and a live dot on the map (location stays on the device)
 - 🗺 Interactive map view with OpenStreetMap (completely free!)
 - 🏪 Detailed business profiles with reviews
 - ❤ User accounts with favorites and reviews
@@ -323,7 +324,6 @@ Continuing to build upon this app I would add:
 - Progressive Web App (PWA) for offline access
 - Native mobile apps (React Native)
 - Touch-optimized map interactions
-- Geolocation to find nearby businesses
 
 #### 7. **Email Integration**
 - Email verification for new accounts

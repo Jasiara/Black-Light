@@ -18,6 +18,7 @@ const PrivacyPolicy = () => (
       <ul>
         <li>You can browse Black Light without an account.</li>
         <li>We do not sell your personal information, and we do not show ads.</li>
+        <li>Your location is used only if you turn on Near me, and we never receive or save it.</li>
         <li>Your name appears next to any review you write.</li>
         <li>You can ask us to correct or delete your information.</li>
       </ul>
@@ -68,9 +69,31 @@ const PrivacyPolicy = () => (
           store them only in a scrambled form.
         </li>
       </ul>
+      <p>We do not collect payment information.</p>
+    </section>
+
+    <section>
+      <h2>Your location</h2>
       <p>
-        We do not ask for your device&apos;s location, and we do not collect payment information.
+        Near me on the Explore page is optional. If you tap it, your browser asks whether Black
+        Light may use your location. If you allow it, your device works out how far you are from
+        each business and shows your spot on the map.
       </p>
+      <ul>
+        <li>This happens on your device. Your location is not sent to our server or saved.</li>
+        <li>
+          If you open the map while Near me is on, OpenStreetMap is asked for map pictures of the
+          area shown, so it can tell roughly which area you are looking at.
+        </li>
+        <li>
+          Your browser or device may use its own location service, such as Google&apos;s or
+          Apple&apos;s, to work out where you are.
+        </li>
+        <li>
+          Tap Near me again to turn it off. It also turns off when you close or reload Black Light.
+          You can take back permission at any time in your browser settings.
+        </li>
+      </ul>
     </section>
 
     <section>
@@ -106,7 +129,7 @@ const PrivacyPolicy = () => (
         <li>Neon, part of <Outside href="https://www.databricks.com/privacy-policy">Databricks</Outside>, stores our database in the United States.</li>
         <li>
           <Outside href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap</Outside> supplies
-          the maps. It receives your IP address when a map loads, and the business address when an
+          the maps. It receives your IP address and the area shown when a map loads, and the business address when an
           owner sets a map pin.
         </li>
       </ul>

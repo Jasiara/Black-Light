@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { FavoritesProvider } from './context/FavoritesContext';
+import { NearMeProvider } from './context/NearMeContext';
 import { useState } from 'react';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
@@ -62,7 +63,9 @@ function App() {
       <AuthProvider>
         <ToastProvider>
           <FavoritesProvider>
-            <AppContent />
+            <NearMeProvider>
+              <AppContent />
+            </NearMeProvider>
           </FavoritesProvider>
         </ToastProvider>
       </AuthProvider>
