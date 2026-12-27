@@ -3,7 +3,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--gold);
+  color: inherit;
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
@@ -13,5 +13,5 @@
 }
 
 .address-link:hover {
-  color: var(--gold-hover);
+  color: var(--text);
 }

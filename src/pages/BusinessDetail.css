@@ -134,6 +134,14 @@
   overflow-wrap: anywhere;
 }
 
+.detail address a {
+  color: inherit;
+}
+
+.detail address a:hover {
+  color: var(--text);
+}
+
 .detail-note {
   margin-bottom: 14px;
   color: var(--text-soft);
