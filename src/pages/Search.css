@@ -62,26 +62,33 @@
 }
 
 .near-me {
+  /* Built like the List/Map switch beside it, and stretched to always be its height */
+  align-self: stretch;
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 52px;
+  min-height: 44px;
   padding: 0 16px;
-  border: 2px solid var(--gold);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
-  background: none;
+  background: var(--card);
   color: var(--gold);
   font-size: 0.94rem;
   white-space: nowrap;
 }
 
-.near-me:hover {
-  background: var(--card-raised);
+/* The inner shadow leaves the same gap around the purple as the switch has */
+.near-me[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: var(--purple);
+  box-shadow: inset 0 0 0 3px var(--card);
+  color: var(--text);
 }
 
-.near-me[aria-pressed='true'] {
-  background: var(--purple);
-  color: var(--text);
+@media (hover: hover) {
+  .near-me[aria-pressed='false']:hover {
+    background: var(--card-raised);
+  }
 }
 
 .explore-status {
