@@ -62,13 +62,12 @@
 }
 
 .near-me {
-  /* Built like the List/Map switch beside it, but a little shorter, with the tops
-     lined up: at the same height a single box looks taller than the switch */
-  align-self: flex-start;
+  /* Built like the List/Map switch beside it, and stretched to always be its height */
+  align-self: stretch;
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 48px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
