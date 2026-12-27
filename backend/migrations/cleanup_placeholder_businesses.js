@@ -8,8 +8,9 @@ import { GREENSBORO_BUSINESSES } from './seed_greensboro_businesses.js';
 // with no business owner (i.e. rows the seed created) are touched, so a real
 // owner's listing is never changed or deleted.
 //
-// - REMOVED: fictional listings (555 phone numbers) and listings that could not
-//   be verified. These rows are DELETED, along with their reviews/favorites.
+// - REMOVED: fictional listings (555 phone numbers), listings that could not
+//   be verified, and businesses that have since closed. These rows are DELETED,
+//   along with their reviews/favorites.
 // - CORRECTED: real businesses whose old seed row had a wrong address, name,
 //   phone or placeholder coordinates. These rows are UPDATED in place so their
 //   reviews and favorites are kept.
@@ -35,6 +36,11 @@ const REMOVED = [
   ['Monte Edwards Group (MEG), LLC', '502 S Elm St'],
   ['Keith Law & Associates', '100 S Elm St'],
   ['Songbirds Bridal & Consignment', '5705 Inman Rd'],
+  // Marked permanently closed on Google, Dec 2026.
+  ["Dame's Chicken & Waffles", '301 Martin Luther King Jr Dr'],
+  ["'Cille & 'Scoe", '312 S Elm St'],
+  ['Something BARowed Candy Bar Stations', '412 E Market St'],
+  ['Dudley Cosmetology University', '519 S Elm St'],
 ];
 
 // [old name, old address, current seed name, old placeholder latitude]
@@ -48,19 +54,16 @@ const CORRECTED = [
   ['Bump Baby Bliss', '1008 Summit Ave', 'Bump.Baby.Bliss. Doula, Counseling & Ultrasound Studio', 36.0859],
   ['The New Summit Cafe', '1050 Summit Ave', 'The New Summit Cafe', 36.0892],
   ['Gillespie Grill', '601 Milner Dr', 'Gillespie Grill', 36.0745],
-  ["'Cille & 'Scoe", '312 S Elm St', "'Cille & 'Scoe", 36.0656],
   ['Hickory Tree BBQ', '2804 Randleman Rd', 'Hickory Tree BBQ', 36.0512],
   ['Boss Hog Bar-B-Que', '2314 E Bessemer Ave', 'Boss Hog Bar-B-Que', 36.0634],
   ['Luxe Soulfood and Cocktails', '403 N Elm St', 'Luxe Soulfood and Cocktails', 36.0721],
   ['Calypso Mama Caribbean Cafe', '1600 Phillips Ave', 'Calypso Mama Caribbean Cafe', 36.0876],
   ['House Divided Bottles and Taps', '616 Dolley Madison Rd', 'House Divided Bottles and Taps', 36.1145],
   ['Savor the Moment Bakery', '124 N Davie St', 'Savor the Moment Bakery', 36.0721],
-  ['Something BARowed Candy Bar Stations', '412 E Market St', 'Something BARowed Candy Bar Stations', 36.0655],
   ['Shear Passion Hair Studio', '710 W Market St', 'Shear Passion Hair Studio', 36.0634],
   ["The Queen's Royal Beauty Bar", '315 E Market St', "The Queen's Royal Beauty Bar", 36.0662],
   ['Salon Crie: A Textured Hair Salon', '217 Summit Ave', 'Salon Crie: A Textured Hair Salon', 36.0892],
   ['La Facial Hair & Nail Salon', '424 E Market St', 'La Facial Hair & Nail Salon', 36.0658],
-  ['Dudley Cosmetology University', '519 S Elm St', 'Dudley Cosmetology University', 36.0621],
   ['Nur Aesthetics', '405 Battleground Ave, Ste 105', 'Nur Aesthetics', 36.1089],
   ['The Black Belt Soap Company', '416 E Market St', 'The Black Belt Soap Company', 36.0657],
   ['Hypeclinic', '300 S Elm St', 'Hypeclinic', 36.0634],

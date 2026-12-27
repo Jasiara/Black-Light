@@ -43,23 +43,6 @@ export const GREENSBORO_BUSINESSES = [
   },
   // UNVERIFIED: Hours from EatOkra listing; confirm before relying on them.
   {
-    name: "'Cille & 'Scoe",
-    category: "Food & Restaurants",
-    description: "Farm-to-table restaurant redefining Southern cuisine in downtown Greensboro.",
-    address: "312 S Elm St",
-    city: "Greensboro",
-    state: "NC",
-    zip_code: "27401",
-    phone: "(336) 522-6592",
-    email: null,
-    website: "https://www.cilleandscoe.com",
-    hours: JSON.stringify({"Tue-Thu": "11am-9pm", "Fri-Sat": "11am-10pm", "Sun": "10am-3pm", "Mon": "Closed"}),
-    latitude: 36.069763,
-    longitude: -79.790563,
-    image_url: "https://images.unsplash.com/photo-1504674900892-afb209cf6d46?w=400&h=300&fit=crop",
-    community_tags: JSON.stringify(["Southern", "Downtown"])
-  },
-  {
     name: "Hickory Tree BBQ",
     category: "Food & Restaurants",
     description: "Specializes in turkey smoked over hickory wood.",
@@ -162,23 +145,6 @@ export const GREENSBORO_BUSINESSES = [
     community_tags: JSON.stringify(["Bakery", "Family-Owned", "Desserts"])
   },
   {
-    name: "Something BARowed Candy Bar Stations",
-    category: "Food & Restaurants",
-    description: "Creates customized candy bar stations for events, plus candy favor bags and gift baskets.",
-    address: "412 E Market St",
-    city: "Greensboro",
-    state: "NC",
-    zip_code: "27401",
-    phone: "(336) 763-3996",
-    email: null,
-    website: "https://somethingbarowed.com",
-    hours: null,
-    latitude: 36.072083,
-    longitude: -79.784721,
-    image_url: "https://images.unsplash.com/photo-1599599810694-b5ac4dd53c4f?w=400&h=300&fit=crop",
-    community_tags: JSON.stringify(["Candy", "Events"])
-  },
-  {
     name: "Pound by Legacy Cakes",
     category: "Food & Restaurants",
     description: "Pound cake in more than 150 flavors, by the slice or whole.",
@@ -211,23 +177,6 @@ export const GREENSBORO_BUSINESSES = [
     longitude: -79.830431,
     image_url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
     community_tags: JSON.stringify(["Soul Food"])
-  },
-  {
-    name: "Dame's Chicken & Waffles",
-    category: "Food & Restaurants",
-    description: "Known for chicken and waffles.",
-    address: "301 Martin Luther King Jr Dr",
-    city: "Greensboro",
-    state: "NC",
-    zip_code: "27406",
-    phone: "(336) 275-7333",
-    email: null,
-    website: "https://dameschickenwaffles.com",
-    hours: null,
-    latitude: 36.066541,
-    longitude: -79.787825,
-    image_url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
-    community_tags: JSON.stringify(["Brunch"])
   },
   {
     name: "Stephanie's Restaurant",
@@ -415,23 +364,6 @@ export const GREENSBORO_BUSINESSES = [
     longitude: -79.787513,
     image_url: "https://images.unsplash.com/photo-1522336572468-37505b721b11?w=400&h=300&fit=crop",
     community_tags: JSON.stringify(["Curly Hair"])
-  },
-  {
-    name: "Dudley Cosmetology University",
-    category: "Education",
-    description: "A beauty school training cosmetology and natural hair care professionals.",
-    address: "519 S Elm St",
-    city: "Greensboro",
-    state: "NC",
-    zip_code: "27406",
-    phone: "(336) 279-8861",
-    email: null,
-    website: null,
-    hours: null,
-    latitude: 36.06675,
-    longitude: -79.790661,
-    image_url: "https://images.unsplash.com/photo-1560807707-e5b8b7e6f58b?w=400&h=300&fit=crop",
-    community_tags: JSON.stringify(["Beauty School"])
   },
   {
     name: "Nur Aesthetics",
