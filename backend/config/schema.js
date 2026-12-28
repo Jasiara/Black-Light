@@ -78,23 +78,6 @@ export const createTables = async () => {
 // UNVERIFIED need a manual check.
 export const SEED_BUSINESSES = [
   {
-    name: "A’leurer",
-    category: "Food & Restaurants",
-    description: "Southern soul food with a modern twist",
-    address: "1500 Mill St, Ste 101",
-    city: "Greensboro",
-    state: "NC",
-    zip_code: "27408",
-    phone: "(336) 285-6600",
-    email: null,
-    website: "https://www.aleurer.com",
-    hours: null,
-    latitude: 36.088573,
-    longitude: -79.811607,
-    image_url: "https://images.getbento.com/accounts/5e2117ff0786fd83b402ab9526b6eeaa/media/images/95111Main_Logo.png?w=1200&fit=fill&auto=compress,format&cs=origin&h=600&bg=1C194F&pad=100",
-    community_tags: JSON.stringify(["Family-Owned"])
-  },
-  {
     name: "Funderburk's Cafe & Catering",
     category: "Food & Restaurants",
     description: "Classic soul food including fried fish, chicken, rice and gravy, and fried okra",
