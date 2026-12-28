@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { MapPin, Navigation } from 'lucide-react';
 import { appleMapsUrl, cityLine, googleMapsUrl } from '../utils/business';
 import Sheet from './Sheet';
-import './AddressLink.css';
+import './MapsButton.css';
 
-const AddressLink = ({ business }) => {
+// A button that asks which maps app to open the business's address in.
+const MapsButton = ({ business, className, children }) => {
   const [open, setOpen] = useState(false);
 
   // Closing through the dialog, not by removing it, lets the tapped link open first.
@@ -13,9 +14,8 @@ const AddressLink = ({ business }) => {
 
   return (
     <>
-      <button type="button" className="address-link" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        {business.address}<br />
-        {cityLine(business)}
+      <button type="button" className={className} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        {children}
       </button>
       {open && (
         <Sheet title="Open this address in" className="map-sheet" onClose={() => setOpen(false)}>
@@ -37,4 +37,4 @@ const AddressLink = ({ business }) => {
   );
 };
 
-export default AddressLink;
+export default MapsButton;
