@@ -282,10 +282,13 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-.about-btn--secondary:hover {
-  border-color: rgba(124, 58, 237, 0.7);
-  box-shadow: 0 0 16px rgba(124, 58, 237, 0.35);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .about-btn--secondary:hover {
+    border-color: var(--purple);
+    background: var(--purple);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
 }
 
 /* ── Responsive ── */
