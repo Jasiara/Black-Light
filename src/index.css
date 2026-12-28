@@ -153,12 +153,13 @@ textarea::placeholder {
   color: var(--text);
 }
 
-.btn--gold-outline:hover {
-  background: var(--card-raised);
-}
-
 /* Only where there is a real pointer, so a tap on a phone doesn't leave it filled */
 @media (hover: hover) {
+  .btn--gold-outline:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
   .btn--outline:hover {
     border-color: var(--purple);
     background: var(--purple);

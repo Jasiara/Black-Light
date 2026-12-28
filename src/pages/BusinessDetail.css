@@ -29,6 +29,14 @@
   font-weight: 700;
 }
 
+/* Mouse only, so the button doesn't stay gold after a tap */
+@media (hover: hover) {
+  .detail-pill--save:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
 .detail-title {
   display: flex;
   flex-direction: column;
