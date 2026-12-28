@@ -99,8 +99,17 @@
   text-decoration: none;
 }
 
+/* Keeps the shared link hover color off the two that are links */
 .detail-action:hover {
-  background: var(--card-raised);
+  color: var(--gold);
+}
+
+/* Mouse only, so a button doesn't stay gold after a tap */
+@media (hover: hover) {
+  .detail-action:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
 }
 
 .detail-columns {
