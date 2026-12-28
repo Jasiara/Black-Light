@@ -25,14 +25,11 @@ export const phoneUrl = (business) => {
 };
 
 const fullAddress = (business) => `${business.address}, ${cityLine(business)}`;
-const nameAndAddress = (business) =>
-  encodeURIComponent(`${business.name}, ${fullAddress(business)}`);
-
-export const directionsUrl = (business) =>
-  `https://www.google.com/maps/dir/?api=1&destination=${nameAndAddress(business)}`;
 
 export const googleMapsUrl = (business) =>
-  `https://www.google.com/maps/search/?api=1&query=${nameAndAddress(business)}`;
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${business.name}, ${fullAddress(business)}`
+  )}`;
 
 // The older ?address= form, because the newer /place links need iOS 18.4.
 // With an address given, q is only the label on the pin.

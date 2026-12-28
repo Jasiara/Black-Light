@@ -3,9 +3,9 @@ import { Navigation } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { categoryStyle } from '../constants/categoryStyle';
-import { directionsUrl } from '../utils/business';
 import { todayText } from '../utils/hours';
 import BusinessArt from '../components/BusinessArt';
+import MapsButton from '../components/MapsButton';
 import SkeletonCard from '../components/SkeletonCard';
 import './Favorites.css';
 
@@ -45,9 +45,9 @@ const Favorites = () => {
                 </span>
               </Link>
               <div className="saved-actions">
-                <a href={directionsUrl(business)} target="_blank" rel="noopener noreferrer">
+                <MapsButton business={business} className="saved-directions">
                   <Navigation size={18} aria-hidden="true" /> Directions
-                </a>
+                </MapsButton>
                 <button onClick={() => toggleFavorite(business)} aria-label={`Remove ${business.name}`}>
                   Remove
                 </button>

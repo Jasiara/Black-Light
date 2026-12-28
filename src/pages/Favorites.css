@@ -62,12 +62,19 @@
   font-size: 0.94rem;
 }
 
-.saved-actions a {
-  font-weight: 700;
-  text-decoration: none;
+.saved-actions button {
+  color: var(--text);
 }
 
-.saved-actions button {
+.saved-actions button + button {
   border-left: 1px solid var(--line);
-  color: var(--text);
+}
+
+.saved-actions .saved-directions {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.saved-actions .saved-directions:hover {
+  color: var(--gold-hover);
 }
