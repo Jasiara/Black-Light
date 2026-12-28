@@ -41,12 +41,13 @@ const REMOVED = [
   ["'Cille & 'Scoe", '312 S Elm St'],
   ['Something BARowed Candy Bar Stations', '412 E Market St'],
   ['Dudley Cosmetology University', '519 S Elm St'],
+  // Greensboro location closed, per Jai, Dec 2026.
+  ['A’leurer', '1500 Mill St, Ste 101'],
 ];
 
 // [old name, old address, current seed name, old placeholder latitude]
 // The old latitude makes each update run only once, so later admin edits are never overwritten.
 const CORRECTED = [
-  ['A’leurer', '1500 Mill St #101', 'A’leurer', 36.0726],
   ["Funderburk's Cafe & Catering", '104 W Gate City Blvd', "Funderburk's Cafe & Catering", 36.0627],
   ["Kim's Kafe", '2101 Phillips Ave', "Kim's Kafe", 36.0992],
   ['Cure Waterless Nail Spa', '304 State St', 'Cure Waterless Nail Spa', 36.0865],
