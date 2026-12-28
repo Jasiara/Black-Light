@@ -7,12 +7,12 @@ import { useFavorites } from '../context/FavoritesContext';
 import { useNearMe } from '../context/NearMeContext';
 import { useToast } from '../context/ToastContext';
 import { categoryStyle } from '../constants/categoryStyle';
-import { directionsUrl, ownPhoto, phoneUrl, tagsOf, websiteUrl } from '../utils/business';
+import { cityLine, ownPhoto, phoneUrl, tagsOf, websiteUrl } from '../utils/business';
 import { distanceText } from '../utils/distance';
 import { weeklyHours } from '../utils/hours';
 import { clearPending, readPending } from '../utils/pendingAction';
-import AddressLink from '../components/AddressLink';
 import Map from '../components/Map';
+import MapsButton from '../components/MapsButton';
 import SaveButton from '../components/SaveButton';
 import SkeletonCard from '../components/SkeletonCard';
 import './BusinessDetail.css';
@@ -110,7 +110,7 @@ const BusinessDetail = () => {
 
   const actions = [
     phone && { label: 'Call', Icon: Phone, href: phone },
-    { label: 'Directions', Icon: Navigation, href: directionsUrl(business), newTab: true },
+    { label: 'Directions', Icon: Navigation, opensMaps: true },
     website && {
       label: 'Website',
       Icon: Globe,
@@ -161,18 +161,22 @@ const BusinessDetail = () => {
 
       <div className="page">
         <div className="detail-actions">
-          {actions.map((action, index) => (
-            <a
-              key={action.label}
-              href={action.href}
-              onClick={action.onClick}
-              className={`detail-action ${index === 0 ? 'detail-action--main' : ''}`}
-              {...(action.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              <action.Icon size={22} aria-hidden="true" />
-              {action.label}
-            </a>
-          ))}
+          {actions.map((action) => {
+            const content = <><action.Icon size={22} aria-hidden="true" />{action.label}</>;
+            return action.opensMaps ? (
+              <MapsButton key={action.label} business={business} className="detail-action">{content}</MapsButton>
+            ) : (
+              <a
+                key={action.label}
+                href={action.href}
+                onClick={action.onClick}
+                className="detail-action"
+                {...(action.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {content}
+              </a>
+            );
+          })}
         </div>
 
         <div className="detail-columns">
@@ -289,7 +293,10 @@ const BusinessDetail = () => {
             <section>
               <h2>Where to find them</h2>
               <address>
-                <AddressLink business={business} />
+                <MapsButton business={business} className="address-link">
+                  {business.address}<br />
+                  {cityLine(business)}
+                </MapsButton>
                 {business.phone && <><br />{phone ? <a href={phone}>{business.phone}</a> : business.phone}</>}
                 {business.email && <><br /><a href={`mailto:${business.email}`}>{business.email}</a></>}
               </address>

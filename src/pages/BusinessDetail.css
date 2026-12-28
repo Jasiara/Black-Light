@@ -91,6 +91,7 @@
   padding: 10px 6px;
   border: 2px solid var(--gold);
   border-radius: 14px;
+  background: none;
   color: var(--gold);
   font-size: 0.94rem;
   font-weight: 700;
@@ -100,12 +101,6 @@
 
 .detail-action:hover {
   background: var(--card-raised);
-}
-
-.detail-action--main,
-.detail-action--main:hover {
-  background: var(--gold);
-  color: var(--ink);
 }
 
 .detail-columns {
